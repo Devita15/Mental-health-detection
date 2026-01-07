@@ -1,0 +1,63 @@
+<div class="expense-container" *ngIf="isLoading">
+    <div class="spinner">Loading...</div>
+  </div>
+  
+  <div *ngIf="isError && !isLoading" class="error-message">
+    <p>Could not fetch expense details. Please try again later.</p>
+  </div>
+  
+  <div #expenseContent *ngIf="!isLoading && !isError" class="expense-card"> 
+    <header>
+      <button style="float: right; width:15% ;background-color:rgb(17, 197, 221)" (click)="downloadPdf()">
+        <i class="fas fa-download"></i> 
+      </button> 
+      <h2>Expense Details</h2>
+    </header>
+  
+    <section class="expense-details">
+      <div class="expense-item">
+        <strong>Expense ID:</strong>
+        <span>{{ expenseData?.expense_id }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Expense Date:</strong>
+        <span>{{ expenseData?.expense_date | date: 'medium' }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Category:</strong>
+        <span>{{ expenseData?.category }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Reference Number:</strong>
+        <span>{{ expenseData?.reference_no }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Expense For:</strong>
+        <span>{{ expenseData?.expense_for }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Amount:</strong>
+        <span>{{ expenseData?.amount | currency }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Note:</strong>
+        <span>{{ expenseData?.note }}</span>
+      </div>
+  
+      <div class="expense-item">
+        <strong>Created By:</strong>
+        <span>{{ expenseData?.created_by }}</span>
+      </div>
+    </section>
+  
+    <footer class="expense-actions">
+      <button (click)="cancel()">Back to Expense List</button>
+    </footer>
+  </div>
+  

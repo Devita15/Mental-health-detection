@@ -1,0 +1,58 @@
+.hide-for-pdf {
+    display: none !important;
+  }
+  .page-header{
+    padding: 9px 9px;
+    margin-bottom: 3px;
+    border-radius: 2px;
+    
+  }
+  h1{
+    font-size: 14px;
+  }
+  .mat-mdc-dialog-container .mdc-dialog__surface {
+    margin-top: 100px !important;
+  }
+  .receipt-container {
+    margin: auto;
+    max-width: 1000px;
+    height: 1000px;
+    padding: 10px;
+    border: 10px solid #eee;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    font-size: 12px;
+    line-height: 14px;
+    font-family: 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+    color: #555;
+    background-color: white;
+    height: 500px;
+    overflow: auto;
+  }
+  .receipt-container .card-header {
+    background: #f7f7f7;
+    border-bottom: 1px solid #eee;
+  }
+  .receipt-container .table th,
+  .receipt-container .table td {
+    vertical-align: middle;
+  }
+  
+  
+  
+  // .receipt-container-fixed {
+  //   position: fixed;
+  //   top: 50px;
+  //   left: 50%;
+  //   transform: translateX(-50%);
+  //   // z-index: 1000;
+  // }
+  
+  .badge {
+    font-size: 12px;
+    padding: 5px;
+  }
+  
+  .btn {
+    margin-right: 10px;
+  }
+  

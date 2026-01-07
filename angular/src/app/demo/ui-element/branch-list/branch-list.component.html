@@ -1,0 +1,85 @@
+<div class="page-header">
+  <div class="d-flex align-items-center border-bottom pb-2 mb-3">
+    <header class="active panel-heading me-3" style="cursor: pointer;">
+      <h4 class="panel-title"><i class="fas fa-list-ul"></i> Appointment List</h4>
+    </header>
+    <header class="panel-heading me-3" (click)="AddUser()" style="cursor: pointer;">
+      <h4 class="panel-title"><i class="far fa-edit"></i> Add New</h4>
+    </header>
+  </div>
+
+  <div style="overflow-x: auto">
+    <table class="table" id="httptrace-table">
+      <thead>
+        <tr>
+          <th *ngIf="isColumnVisible('appointment_id')" (click)="sort('appointment_id')">
+            ID
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'appointment_id'" [class.bi-arrow-down]="!reverse && key === 'appointment_id'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('patient_name')" (click)="sort('patient_name')">
+            Name
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'patient_name'" [class.bi-arrow-down]="!reverse && key === 'patient_name'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('patient_email')" (click)="sort('patient_email')">
+            Email
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'patient_email'" [class.bi-arrow-down]="!reverse && key === 'patient_email'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('patient_phone_number')" (click)="sort('patient_phone_number')">
+            Contact
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'patient_phone_number'" [class.bi-arrow-down]="!reverse && key === 'patient_phone_number'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('patient_address')" (click)="sort('patient_address')">
+            Address
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'patient_address'" [class.bi-arrow-down]="!reverse && key === 'patient_address'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('appointment_date')" (click)="sort('appointment_date')">
+            Appointment Date
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'appointment_date'" [class.bi-arrow-down]="!reverse && key === 'appointment_date'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('appointment_time')" (click)="sort('appointment_time')">
+            Appointment Time
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'appointment_time'" [class.bi-arrow-down]="!reverse && key === 'appointment_time'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('status')" (click)="sort('status')">
+            Status
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'status'" [class.bi-arrow-down]="!reverse && key === 'status'"></i>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appointment of filteredStudents">
+          <td *ngIf="isColumnVisible('appointment_id')">{{ appointment.appointment_id }}</td>
+          <td *ngIf="isColumnVisible('patient_name')">{{ appointment.patient_name }}</td>
+          <td *ngIf="isColumnVisible('patient_email')">{{ appointment.patient_email }}</td>
+          <td *ngIf="isColumnVisible('patient_phone_number')">{{ appointment.patient_phone_number }}</td>
+          <td *ngIf="isColumnVisible('patient_address')">{{ appointment.patient_address }}</td>
+          <td *ngIf="isColumnVisible('appointment_date')">{{ appointment.appointment_date | date: 'shortDate' }}</td>
+          <td *ngIf="isColumnVisible('appointment_time')">{{ appointment.appointment_time }}</td>
+          <td *ngIf="isColumnVisible('status')">
+            <select (change)="updateAppointmentStatus(appointment.appointment_id, $event)" [value]="appointment.status">
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </td>
+          <td>
+            <div class="dropdown">
+              <!-- <button class="custom-btn btn-8">Action<span class="caret"></span></button> -->
+              <div class="dropdown-content">
+                <td>
+                  <button class="btn btn-danger" (click)="deleteAppointment(appointment.appointment_id)">
+                    Delete
+                  </button>
+                </td>
+                
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+</div>

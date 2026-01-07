@@ -1,0 +1,143 @@
+<div class="page-header">
+    <div class="materialTableHeader">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+           
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterCourses($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon>
+            </button>
+          </li>
+          <div
+            *ngIf="showColumnMenu"
+            class="dropdown"
+            [style.position]="'absolute'"
+            [style.top]="'50%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddInquiry()" title="ADD">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>add</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </li>
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-header">
+    <div style="overflow-x: auto">
+    <table class="table" id="httptrace-table">
+      <thead>
+        <tr style="background-color: #006cb5;">
+          <th *ngIf="isColumnVisible('course_id')" (click)="sort('course_id')" style="width: 100px;">Course_Id
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'course_id'"
+                           [class.bi-arrow-down]="!reverse && key === 'course_id'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('course_name')" (click)="sort('course_name')">Course_Name
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'course_name'"
+                           [class.bi-arrow-down]="!reverse && key === 'course_name'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('course_fee')" (click)="sort('course_fee')">Course_Fee
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'course_fee'"
+                           [class.bi-arrow-down]="!reverse && key === 'course_fee'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('course_duration')" (click)="sort('course_duration')">Course Duration
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'course_duration'"
+                           [class.bi-arrow-down]="!reverse && key === 'course_duration'"></i>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredCourses">
+          <td *ngIf="isColumnVisible('course_id')">{{ student.course_id }}</td>
+          <td *ngIf="isColumnVisible('course_name')">{{ student.course_name }}</td>
+          <td *ngIf="isColumnVisible('course_fee')">{{ student.course_fee }}</td>
+          <td *ngIf="isColumnVisible('course_fee')">{{ student.course_duration}}</td>
+          <td>
+            <div class="dropdown">
+              <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+              <div class="dropdown-content">
+                <!-- <button class="btn btn-sm" [routerLink]="['/component/student-detail', student.id]">
+                  <i class="fas fa-eye"> View</i>
+                </button> -->
+                <button class="btn btn-sm" [routerLink]="['/addcourses', student.course_id]">
+                  <i class="fas fa-edit">  Edit</i>
+                </button>
+                <button *ngIf="!isTeacher()" class="btn btn-sm" (click)="deleteCourse(student)">
+                  <i class="fas fa-trash-alt">  Delete</i>
+                </button>
+
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25, 50]" 
+      [pageSize]="10" 
+      showFirstLastButtons 
+    ></mat-paginator>
+  </div>

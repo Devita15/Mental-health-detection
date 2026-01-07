@@ -1,0 +1,78 @@
+@import '~dropify/dist/css/dropify.min.css';
+
+.custom-small-button {
+    padding: 0.25rem 0.5rem; 
+    font-size: 0.875rem;
+    width: 132px;
+  }
+  .headers-line {
+    margin: 0 0 14px;
+    line-height: 27px;
+    padding: 0;
+    color: #ffbd2e;
+    font-size: 18px;
+    position: relative;
+    overflow: hidden;
+    text-align: left;
+}
+.panel-heading {
+  background: #f6f6f6;
+  border-radius: 5px 5px 0 0;
+  position: relative;
+  border-bottom: 2px solid #ffbd2e;
+  font-style: "Poppins", sans-serif;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 0px;
+  margin: 0;
+}
+button{
+    background: #0000001c;
+    border: 2px solid #efae0ddb;
+}
+h4{
+  font-size: 16px;
+  font-weight: 400;
+}
+.image-preview {
+  border: 2px dashed #ccc; /* Dashed border for the rectangle */
+  padding: 10px; /* Padding around the image */
+  border-radius: 5px; /* Rounded corners */
+  text-align: center; /* Center-align the image */
+  margin-top: 10px; /* Space above the preview */
+  background-color: #f9f9f9; /* Light background color */
+  width: 200px;
+}
+
+.image-preview img {
+  max-width: 100%; /* Ensure the image fits within the rectangle */
+  height: auto; /* Maintain aspect ratio */
+}
+.panel-heading {
+  padding-bottom: 5px; 
+}
+
+.panel-heading.active {
+  border-bottom: 3px solid #007bff;
+}
+
+.panel-heading h4 {
+  margin: 0;
+}
+
+.panel-heading.active h4 {
+  color: #007bff;
+}
+
+h4{
+  font-size: 14px;
+  font-weight: 300;
+}
+.button-container {
+    display: flex;              
+    gap: 10px;                
+}
+

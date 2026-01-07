@@ -1,0 +1,288 @@
+
+<div *ngIf="enquiryDetails.enquiry">
+
+    <ng-template #noFollowUps>
+      <p>No follow-up records available.</p>
+    </ng-template>
+<div class="row">
+    <div class="col-md-5">
+        <section class="panel">
+            <div class="panel-heading">
+                <div class="panel-btn">
+                </div>
+                <h4 class="panel-title">
+                    <i class="fas fa-info-circle"></i>Enquiry Details
+                </h4>
+            </div>
+            <div class="panel-body">
+                <div class="table-responsive">
+                    <table class="table text-dark">
+                        <tbody>
+                            <tr class="b-top-none">
+                                <td colspan="2">Status</td>
+                                <td class="text-left">
+                                    <span class="label label-danger-custom"><i class="far fa-check-square"></i>
+                                        {{enquiryDetails.enquiry.enquiryStatus}}</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Enquiry Date :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.enquiryDate | date}}</td>
+                            </tr>
+                            <!-- <tr>
+                                <td colspan="2">Last Follow Up Date :</td>
+                                <td class="text-left">20.Dec.2024</td>
+                            </tr> -->
+                            <tr>
+                                <td colspan="2">Next Follow Up Date :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.nextFollowUpDate | date}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Name :</td>
+                                <td class="text-left">{{ enquiryDetails.enquiry.firstName }} {{
+                                    enquiryDetails.enquiry.lastName }}</td>
+                            </tr>
+                            <!-- <tr>
+                                <td colspan="2">Gender :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.dob}}</td>
+                            </tr> -->
+                            <tr>
+                                <td colspan="2">Date Of Birth :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.dob | date}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Mobile No :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.mobileNo}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">10TH Passing Year :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.passingYear10th}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">12TH Passing Year :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.passingYear12th}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Degree Passing Year :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.passingYearDegree}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">PG Passing Year :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.passingYearPG}}</td>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2">College Name :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.nextFollowUpDate}}</td>
+                            </tr>
+                            <!-- <tr>
+                        <td colspan="2">Email :</td>
+                        <td class="text-left">admin@ramom.com</td>
+                    </tr> -->
+                            <tr>
+                                <td colspan="2">Course Interested:</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.courseInterested}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Enquiry Reference :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.howDoYouKnow}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Response Type :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.enquiryInterestLevel}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Enquiry Response :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.counsellorRemarks}}</td>
+                            </tr>
+                            <!-- <tr>
+                                <td colspan="2">Note :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.nextFollowUpDate}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Previous School :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.nextFollowUpDate}}</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">Assigned :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.nextFollowUpDate}}</td>
+                            </tr> -->
+                            <tr>
+                                <td colspan="2">Created By :</td>
+                                <td class="text-left">{{enquiryDetails.enquiry.counsellor_name}}</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div class="col-md-7">
+        <div class="col-md-12">
+            <section class="panel">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <i class="fas fa-plus-circle"></i> Add Follow Up
+                    </h4>
+                </div>
+                <form [formGroup]="followUpForm" (ngSubmit)="submitFollowUp()">
+                    <div class="panel-body">
+                      <div class="row mb-lg mt-sm">
+                        <div class="col-sm-6 mt-sm">
+                          <div class="form-group">
+                              <label class="control-label" for="follow_up_date_time">Follow-up Date<span class="required">*</span></label>
+                              <input type="date" id="follow_up_date_time" formControlName="follow_up_date_time" class="form-control" />
+                              <div *ngIf="followUpForm.get('follow_up_date_time')?.invalid && followUpForm.get('follow_up_date_time')?.touched" class="text-danger">
+                                Follow-up date is required.
+                              </div>
+                            </div>
+                        </div>
+                           <div class="col-sm-6 mt-sm">
+                          <div class="form-group">
+                            <label class="control-label" for="next_follow_up_date">Next Follow-up Date<span class="required">*</span></label>
+                            <input type="date" id="next_follow_up_date" formControlName="next_follow_up_date" class="form-control" />
+                            <div *ngIf="followUpForm.get('next_follow_up_date')?.invalid && followUpForm.get('next_follow_up_date')?.touched" class="text-danger">
+                              Follow-up date and time are required.
+                            </div>
+                          </div>
+                          </div>
+                          
+                          <!-- Follow-up Notes -->
+                           <div class="col-sm-12 mt-sm">
+                          <div class="form-group">
+                            <label class="control-label" for="follow_up_notes">Follow-up Notes</label>
+                            <textarea id="follow_up_notes" formControlName="follow_up_notes" class="form-control" rows="4"></textarea>
+                            <div *ngIf="followUpForm.get('follow_up_notes')?.invalid && followUpForm.get('follow_up_notes')?.touched" class="text-danger">
+                              Follow-up notes are required.
+                            </div>
+                          </div>
+                          </div>
+                          <!-- Status -->
+                            <div class="col-sm-6 mt-sm">
+                          <div class="form-group">
+                            <label for="status">Status<span class="required">*</span></label>
+                            <select id="status" formControlName="status" class="form-control">
+                              <option value="">Select Status</option>
+                              <option value="Open">Open</option>
+                              <option value="Active">Active</option>
+                              <option value="Demo">Demo</option>
+                              <option value="Admission">Admission</option>
+                              <option value="Closed">Closed</option>
+                            </select>
+                            <div *ngIf="followUpForm.get('status')?.invalid && followUpForm.get('status')?.touched" class="text-danger">
+                              Status is required.
+                            </div>
+                          </div>
+                          </div>
+                  
+                          <!-- Submit Button -->
+                          <button type="submit"  class="btn btn-default btn-block"><i class="fas fa-plus-circle"></i> Save</button>
+                  
+                        </div>
+                      </div>
+                  
+                  </form>
+            </section>
+        </div>
+        <div class="col-md-12">
+            <section class="panel">
+                <div class="panel-heading">
+                    <h4 class="panel-title">
+                        <i class="fas fa-phone"></i> Follow Up List
+                    </h4>
+                </div>
+                <div class="panel-body">
+                    <div id="DataTables_Table_0_wrapper" class="dataTables_wrapper form-inline dt-bootstrap no-footer">
+                        <div class="row">
+                            <div class="col-sm-6 mb-xs">
+                                <div class="dt-buttons btn-group"> <a class="btn btn-default buttons-copy buttons-html5"
+                                        tabindex="0" aria-controls="DataTables_Table_0" href="#" title="Copy"><span><i
+                                                class="far fa-copy"></i></span></a> <a
+                                        class="btn btn-default buttons-excel buttons-html5" tabindex="0"
+                                        aria-controls="DataTables_Table_0" href="#" title="Excel"><span><i
+                                                class="fa fa-file-excel"></i></span></a> <a
+                                        class="btn btn-default buttons-csv buttons-html5" tabindex="0"
+                                        aria-controls="DataTables_Table_0" href="#" title="CSV"><span><i
+                                                class="fa fa-file-alt"></i></span></a> <a
+                                        class="btn btn-default buttons-pdf buttons-html5" tabindex="0"
+                                        aria-controls="DataTables_Table_0" href="#" title="PDF"><span><i
+                                                class="fa fa-file-pdf"></i></span></a> <a
+                                        class="btn btn-default buttons-print" tabindex="0"
+                                        aria-controls="DataTables_Table_0" href="#" title="Print"><span><i
+                                                class="fa fa-print"></i></span></a> <a
+                                        class="btn btn-default buttons-collection buttons-colvis" tabindex="0"
+                                        aria-controls="DataTables_Table_0" href="#" title="Columns"><span><i
+                                                class="fas fa-columns"></i></span></a> </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div id="DataTables_Table_0_filter" class="dataTables_filter"><label><input
+                                            type="search" class="form-control pull-right" placeholder="Search..."
+                                            aria-controls="DataTables_Table_0"></label></div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <div *ngIf="enquiryDetails.followUps && enquiryDetails.followUps.length > 0; else noFollowUps">
+                            <table
+                                class="table table-bordered table-hover mb-none table-condensed table-export dataTable no-footer"
+                                id="DataTables_Table_0" role="grid">
+                                <thead>
+                                    <tr role="row">
+                                        <th class="sorting_asc" tabindex="0" aria-controls="DataTables_Table_0"
+                                            rowspan="1" colspan="1" aria-sort="ascending"
+                                            aria-label="Sl: activate to sort column descending"
+                                            style="width: 18.3438px;">Sl</th>
+                                        <th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1"
+                                            colspan="1" aria-label="Follow Up Date: activate to sort column ascending"
+                                            style="width: 109.422px;">Follow Up Date</th>
+                                        <th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1"
+                                            colspan="1"
+                                            aria-label="Next Follow Up Date: activate to sort column ascending"
+                                            style="width: 145.562px;">Next Follow Up Date</th>
+                                        <th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1"
+                                            colspan="1" aria-label="Response: activate to sort column ascending"
+                                            style="width: 70.75px;">Response/Note</th>
+                                        <th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1"
+                                            colspan="1" aria-label="Note: activate to sort column ascending"
+                                            style="width: 37.6562px;">Created By</th>
+                                        <th class="sorting" tabindex="0" aria-controls="DataTables_Table_0" rowspan="1"
+                                            colspan="1" aria-label="Status: activate to sort column ascending"
+                                            style="width: 59.8281px;">Status</th>
+                                        <th class="sorting_disabled" rowspan="1" colspan="1" aria-label="Action"
+                                            style="width: 49.7656px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                    
+                                    <tr role="row" class="odd" *ngFor="let followUp of enquiryDetails.followUps  let i = index">
+                                        <td>{{ i+1 }}</td>
+                                            <td>{{ followUp.follow_up_date_time | date }}</td>
+                                            <td>{{ followUp.next_follow_up_date | date }}</td>
+                                            <td>{{ followUp.follow_up_notes }}</td>
+                                            <td>{{ followUp.counsellor_name }}</td>
+                                            <td>{{ followUp.status }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+                        <div class="dataTables_paginate paging_simple_numbers" id="DataTables_Table_0_paginate">
+                            <ul class="pagination">
+                                <li class="paginate_button previous disabled" id="DataTables_Table_0_previous"><a
+                                        href="#" aria-controls="DataTables_Table_0" data-dt-idx="0" tabindex="0"><i
+                                            class="fa fa-chevron-left"></i></a></li>
+                                <li class="paginate_button active"><a href="#" aria-controls="DataTables_Table_0"
+                                        data-dt-idx="1" tabindex="0">1</a></li>
+                                <li class="paginate_button next disabled" id="DataTables_Table_0_next"><a href="#"
+                                        aria-controls="DataTables_Table_0" data-dt-idx="2" tabindex="0"><i
+                                            class="fa fa-chevron-right"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

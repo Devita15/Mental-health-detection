@@ -1,0 +1,233 @@
+<div class="page-header">
+    <div class="page-header">
+        <div class="d-flex align-items-center border-bottom pb-2 mb-3">
+          <header class="active panel-heading me-3" (click)="EnquiriesList()" style="cursor: pointer;">
+            <h4 class="panel-title"><i class="fas fa-list-ul"></i> Enquiry List</h4>
+          </header>
+          <header class="panel-heading me-3" (click)="addEnquiry()" style="cursor: pointer;">
+            <h4 class="panel-title"><i class="far fa-edit"></i> Create Enquiry</h4>
+          </header>
+        <!-- <li class="tbl-search-box">
+          <label for="search-input">
+            <i class="material-icons search-icon">search</i>
+          </label>
+          <input
+            type="text"
+            class="browser-default search-field"
+            placeholder="Search"
+            aria-label="Search box"
+            (input)="filterStudents($event)"
+          />
+        </li> -->
+    </div>
+    <!-- <ul class="tbl-export-btn">
+      <li class="tbl-header-btn">
+        <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleView('table')" title="List View">
+          <span class="mdc-fab__ripple"></span>
+          <mat-icon>view_list</mat-icon>
+        </button>
+      </li>
+      <li class="tbl-header-btn">
+        <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleView('grid')" title="Grid View">
+          <span class="mdc-fab__ripple"></span>
+          <mat-icon>view_module</mat-icon>
+        </button>
+      </li>  
+    </ul> -->
+    
+    <!-- <div class="right">
+      <ul class="tbl-export-btn">
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>view_column</mat-icon>
+          </button>
+        </li>
+        <div
+          *ngIf="showColumnMenu"
+          class="dropdown"
+          [style.position]="'absolute'"
+          [style.top]="'50%'"
+          [style.left]="'10%'"
+          [style.zIndex]="1"
+        >
+          <ul class="dropdown">
+            <li *ngFor="let column of columns">
+              <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+              {{ column.name }}
+            </li>
+          </ul>
+        </div>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy" style="
+          height: 36px;
+          width: 37px;
+      ">
+   <span class="mdc-fab__ripple"></span>
+       <i class="fas fa-copy"></i>
+          </button>
+        </li>
+  <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon class="bi bi-print">print</mat-icon>
+          </button>
+        </li>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon class="bi bi-download">download</mat-icon>
+          </button>
+        </li>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddInquiry()" title="ADD">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>add</mat-icon>
+          </button>
+        </li>
+       <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>refresh</mat-icon>
+          </button>
+        </li> 
+        <li>
+          <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+            <img
+              src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+              alt="Export to XLSX"
+            />
+          </button>
+        </li>
+      </ul>
+    </div> -->
+  </div>
+<div style="overflow-x: auto">
+  <table *ngIf="tableView === 'table'" class="table" id="httptrace-table" style="background-color: #006cb5" >
+    <thead style="background-color: #006cb5; background-image: linear-gradient(315deg, #006cb5 0%, #006cb5 74%); color: white; font-size:14px;">
+      <tr>
+        <th *ngIf="isColumnVisible('srl_no')" (click)="sort('srl_no')" class="sortable-column">
+          Sl
+          <i class="bi" [class.bi-arrow-up]="reverse && key === 'srl_no'" [class.bi-arrow-down]="!reverse && key === 'srl_no'"></i>
+        </th>
+        <th *ngIf="isColumnVisible('full_name')" (click)="sort('full_name')" class="sortable-column">
+          Name
+          <i class="bi" [class.bi-arrow-up]="reverse && key === 'full_name'" [class.bi-arrow-down]="!reverse && key === 'full_name'"></i>
+        </th>
+        <th *ngIf="isColumnVisible('mobile_no')" (click)="sort('mobile_no')" class="sortable-column">
+          Mobile No
+          <i class="bi" [class.bi-arrow-up]="reverse && key === 'mobile_no'" [class.bi-arrow-down]="!reverse && key === 'mobile_no'"></i>
+        </th>
+        <th *ngIf="isColumnVisible('course_interested')" (click)="sort('course_interested')" class="sortable-column">
+          Course Interested
+          <i class="bi" [class.bi-arrow-up]="reverse && key === 'course_interested'" [class.bi-arrow-down]="!reverse && key === 'course_interested'"></i>
+        </th>
+        <th *ngIf="isColumnVisible('enquiry_date')" (click)="sort('enquiry_date')" class="sortable-column">
+          Enquiry Date
+          <i
+            class="bi"
+            [class.bi-arrow-up]="reverse && key === 'enquiry_date'"
+            [class.bi-arrow-down]="!reverse && key === 'enquiry_date'"
+          ></i>
+        </th>
+        <th *ngIf="isColumnVisible('next_follow_up_date')" class="course-column" (click)="sort('next_follow_up_date')" class="sortable-column">
+          Next Follow Up Date
+          <i
+            class="bi"
+            [class.bi-arrow-up]="reverse && key === 'next_follow_up_date'"
+            [class.bi-arrow-down]="!reverse && key === 'next_follow_up_date'"
+          ></i>
+        </th>
+        <th *ngIf="isColumnVisible('enquiry_status')" (click)="sort('enquiry_status')" class="sortable-column">
+          Status
+          <i
+            class="bi"
+            [class.bi-arrow-up]="reverse && key === 'enquiry_status'"
+            [class.bi-arrow-down]="!reverse && key === 'enquiry_status'"
+          ></i>
+        </th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of filteredStudents">
+        <td *ngIf="isColumnVisible('srl_no')">{{ student.srl_no }}</td>
+        <td *ngIf="isColumnVisible('full_name')">{{ student.full_name }}</td>
+        <td *ngIf="isColumnVisible('mobile_no')">{{ student.mobile_no }}</td>
+        <td *ngIf="isColumnVisible('course_interested')" class="course-column" (click)="showFullCourseName(student)">
+          <div *ngIf="showFullCourseNameIndex === student">
+            {{ student.course_interested }}
+          </div>
+          <div *ngIf="showFullCourseNameIndex !== student">
+            {{ student.course_interested | slice: 0 : 20 }}
+          </div>
+        </td>
+        <td *ngIf="isColumnVisible('enquiry_date')">
+          {{ student.enquiry_date | date:'yyyy-MM-dd' }}
+        </td>
+        <td *ngIf="isColumnVisible('next_follow_up_date')">
+          {{ student.next_follow_up_date | date:'yyyy-MM-dd' }}
+        </td>
+        <td *ngIf="isColumnVisible('enquiry_status')">
+          {{ student.enquiry_status }}
+        </td>
+        <td>
+          <div class="dropdown">
+            <button class="custom-btn btn-8">Action<span class="caret"></span> </button>
+            <div class="dropdown-content">
+              <!-- <button class="btn btn-sm" [routerLink]="['/student-detail', student.id]">
+                <i class="fas fa-eye view">View</i>
+              </button>
+              <button class="btn btn-sm" [routerLink]="['/student-inquiry', student.id]">
+                <i class="fas fa-edit edit">Edit</i>
+              </button>-->
+              <button class="btn btn-sm" (click)="Seedetails(student.id)">
+                <i class="fas fa-eye view">Details</i>
+              </button> 
+            </div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="view-container" *ngIf="tableView === 'grid'">
+  <div class="grid-container">
+    <div class="student-card " *ngFor="let student of filteredStudents">
+      <div class="card">
+        <img src="https://via.placeholder.com/150" class="card-img-top" alt="Student Image">
+        
+        <div class="card-body">
+          <h5 class="card-title">{{ student.full_name }}</h5>
+          <p class="card-text">Email: {{ student.email_id }}</p>
+          <p class="card-text">Phone: {{ student.mobile_no }}</p>
+          <p class="card-text">Passing Year: {{ student.passing_year }}</p>
+          <!-- Add more information here as needed -->
+          <div class="dropdown card-footer">
+            <button class="custom-btn btn-8"> Action<span class="caret"></span> </button>
+            <div class="dropdown-content">
+              <!-- <button class="btn btn-sm" [routerLink]="['/student-detail', student.id]">
+                <i class="fas fa-eye view"> View</i>
+              </button>
+              <button class="btn btn-sm" [routerLink]="['/student-inquiry', student.currentStudentID]">
+                <i class="fas fa-edit edit"> Edit</i>
+              </button> -->
+<!--               
+              <button class="btn btn-sm" (click)="deleteStudent(student)">
+                <i class="fas fa-trash-alt delete"> Delete</i>
+              </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<mat-paginator [length]="dataSource.data.length"
+              [pageSize]="10"
+              [pageSizeOptions]="[5, 10, 25, 100 ,500,1000,1200]"
+              (page)="onPageChange($event)">
+              aria-label="Select page">
+</mat-paginator>
+
+

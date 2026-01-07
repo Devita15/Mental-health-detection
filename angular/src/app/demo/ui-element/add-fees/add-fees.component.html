@@ -1,0 +1,102 @@
+<div class="page-header">
+    <div class="title">
+      Add/Update Student Fees
+      <button class="close" (click)="close()"></button>
+    </div>
+    <form [formGroup]="feesForm" (ngSubmit)="save()">
+      <h2>Payment Information</h2>
+      <hr>
+      <div class="user-details">
+  
+        <div class="input-box">
+          <span class="details">Student Name</span>
+          <input type="text" formControlName="student_name" (input)="onStudentNameChange($event)" placeholder="Enter Student Name" />
+          <div *ngIf="feesForm.get('student_name')?.invalid && feesForm.get('student_name')?.touched">
+            <span class="error">Student name is required.</span>
+          </div>
+        </div>
+        
+        <div *ngIf="filteredStudents.length > 0" class="suggestions">
+          <ul>
+            <li *ngFor="let student of filteredStudents" (click)="onSelectStudent(student)">
+             ({{student.registration_no}}) {{ student.student_name }} - {{ student.course_name }}
+            </li>
+          </ul>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Registration Number</span>
+          <input type="text" formControlName="registration_no" readonly />
+      </div>
+      
+        <div class="input-box">
+          <span class="details">Total Fees</span>
+          <input type="number" formControlName="total_fees" placeholder="Enter total fees" required />
+          <div *ngIf="feesForm.get('total_fees')?.invalid && feesForm.get('total_fees')?.touched">
+            <span class="error">Total fees is required.</span>
+          </div>
+        </div>
+        
+        <div class="input-box">
+          <span class="details">Fees to Pay</span>
+          <input type="number" formControlName="fees_to_pay" />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Date</span>
+          <input type="date" formControlName="date" required />
+          <div *ngIf="feesForm.get('date')?.invalid && feesForm.get('date')?.touched">
+            <span class="error">Payment date is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Installment 1 Date</span>
+          <input type="date" formControlName="installment1_date" />
+        </div>
+        <div class="input-box">
+          <span class="details">Installment 1 Status</span>
+          <select formControlName="installment1_status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+        <div class="input-box">
+          <span class="details">Installment 2 Date</span>
+          <input type="date" formControlName="installment2_date" />
+        </div>
+        <div class="input-box">
+          <span class="details">Installment 2 Status</span>
+          <select formControlName="installment2_status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Installment 3 Date</span>
+          <input type="date" formControlName="installment3_date" />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Installment 3 Status</span>
+          <select formControlName="installment3_status">
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Contact Number</span>
+          <input type="text" formControlName="contact_no" placeholder="Enter contact number" />
+        </div>
+      </div>
+  
+      <!-- Submit and Cancel Buttons -->
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

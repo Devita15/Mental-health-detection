@@ -1,0 +1,231 @@
+<div class="page-header">
+    <div class="title">Add/Update Employee <button class="close" (click)="close()"></button></div>
+  
+  
+  <!-- Employee Form -->
+  <form [formGroup]="employeeForm" (ngSubmit)="save()">
+    <!-- Academic Details -->
+    <h2>Academic Details</h2>
+    <hr>
+    <div class="user-details">
+        <div class="input-box">
+            <span class="details">Branch</span>
+            <input type="text" formControlName="branch" placeholder="Enter branch" required>
+            <div *ngIf="employeeForm.get('branch')?.invalid && (employeeForm.get('branch')?.dirty || employeeForm.get('branch')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('branch')?.errors?.['required']">Branch is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Role</span>
+            <input type="text" formControlName="role" placeholder="Enter role" required>
+            <div *ngIf="employeeForm.get('role')?.invalid && (employeeForm.get('role')?.dirty || employeeForm.get('role')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('role')?.errors?.['required']">Role is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Joining Date</span>
+            <input type="date" formControlName="joining_date" required>
+            <div *ngIf="employeeForm.get('joining_date')?.invalid && (employeeForm.get('joining_date')?.dirty || employeeForm.get('joining_date')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('joining_date')?.errors?.['required']">Joining date is required.</span>
+            </div>
+            
+        </div>
+        <div class="input-box">
+            <span class="details">Designation</span>
+            <input type="text" formControlName="designation" placeholder="Enter designation" required>
+            <div *ngIf="employeeForm.get('designation')?.invalid && (employeeForm.get('designation')?.dirty || employeeForm.get('designation')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('designation')?.errors?.['required']">Designation is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Department</span>
+            <input type="text" formControlName="department" placeholder="Enter department" required>
+            <div *ngIf="employeeForm.get('department')?.invalid && (employeeForm.get('department')?.dirty || employeeForm.get('department')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('department')?.errors?.['required']">Department is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Qualification</span>
+            <input type="text" formControlName="qualification" placeholder="Enter qualification">
+        </div>
+        <div class="input-box">
+            <span class="details">Experience Details</span>
+            <textarea formControlName="experience_details" placeholder="Enter experience details"></textarea>
+        </div>
+        <div class="input-box">
+            <span class="details">Total Experience</span>
+            <input type="text" formControlName="total_experience" placeholder="Enter total experience">
+        </div>
+    </div>
+  
+    <!-- Employee Details -->
+    <h2>Employee Details</h2>
+    <hr>
+    <div class="user-details">
+        <div class="input-box">
+            <span class="details">Full Name</span>
+            <input type="text" formControlName="name" placeholder="Enter full name" required>
+            <div *ngIf="employeeForm.get('name')?.invalid && (employeeForm.get('name')?.dirty || employeeForm.get('name')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('name')?.errors?.['required']">Full name is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Gender</span>
+            <select formControlName="gender" required>
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <div *ngIf="employeeForm.get('gender')?.invalid && (employeeForm.get('gender')?.dirty || employeeForm.get('gender')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('gender')?.errors?.['required']">Gender is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Religion</span>
+            <input type="text" formControlName="religion" placeholder="Enter religion">
+        </div>
+        <div class="input-box">
+            <span class="details">Blood Group</span>
+            <select formControlName="blood_group">
+                <option value="">Select blood group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+        </div>
+        <div class="input-box">
+            <span class="details">Date of Birth</span>
+            <input type="date" formControlName="date_of_birth">
+        </div>
+        <div class="input-box">
+            <span class="details">Mobile Number</span>
+            <input type="text" formControlName="mobile_no" placeholder="Enter mobile number" required>
+            <div *ngIf="employeeForm.get('mobile_no')?.invalid && (employeeForm.get('mobile_no')?.dirty || employeeForm.get('mobile_no')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('mobile_no')?.errors?.['required']">Mobile number is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Email</span>
+            <input type="email" formControlName="email" placeholder="Enter email" required>
+            <div *ngIf="employeeForm.get('email')?.invalid && (employeeForm.get('email')?.dirty || employeeForm.get('email')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('email')?.errors?.['required']">Email is required.</span>
+                <span *ngIf="employeeForm.get('email')?.errors?.['email']">Invalid email format.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Present Address</span>
+            <textarea formControlName="present_address" placeholder="Enter present address" required></textarea>
+            <div *ngIf="employeeForm.get('present_address')?.invalid && (employeeForm.get('present_address')?.dirty || employeeForm.get('present_address')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('present_address')?.errors?.['required']">Present address is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Permanent Address</span>
+            <textarea formControlName="permanent_address" placeholder="Enter permanent address"></textarea>
+        </div>
+        <div class="input-box">
+          <span class="details">Profile Picture</span>
+          <input type="file" (change)="onFileSelected($event)" accept="image/*" formControlName="profile_picture">
+          <div *ngIf="fileUploadError" class="error">{{ fileUploadError }}</div>
+          <div *ngIf="employeeForm.get('profile_picture')?.value">
+              <img [src]="getProfilePictureUrl()" alt="Profile Picture" style="height:100px">
+            </div>
+        </div>
+     
+      
+     <!-- <div *ngIf="employeeForm.get('profile_picture')?.value">
+      <img [src]="getProfilePictureUrl()" alt="Profile Picture">
+    </div> -->
+    </div>
+  
+    <!-- Social Media Details -->
+    <h2>Social Media Details</h2>
+    <hr>
+    <div class="user-details">
+        <div class="input-box">
+            <span class="details">Facebook</span>
+            <input type="text" formControlName="facebook" placeholder="Enter Facebook profile URL">
+        </div>
+        <div class="input-box">
+            <span class="details">Twitter</span>
+            <input type="text" formControlName="twitter" placeholder="Enter Twitter profile URL">
+        </div>
+        <div class="input-box">
+            <span class="details">LinkedIn</span>
+            <input type="text" placeholder="Enter LinkedIn profile URL" formControlName="linkedin" >
+        </div>
+    </div>
+  
+    <!-- Bank Details -->
+    <h2>Bank Details</h2>
+    <hr>
+    
+    <div class="user-details">
+      <input type="checkbox" formControlName="skipped_bank_details" (change)="toggleBankDetails($event)">
+      <span class="details" style="margin-right: 700px;">Do you want to skip bank details?</span>
+    </div>
+    
+  
+    <div class="user-details" *ngIf="!employeeForm.get('skipped_bank_details')?.value">
+        <div class="input-box">
+            <span class="details">Bank Name</span>
+            <input type="text" formControlName="bank_name" placeholder="Enter bank name">
+        </div>
+        <div class="input-box">
+            <span class="details">Account Holder's Name</span>
+            <input type="text" formControlName="holder_name" placeholder="Enter account holder's name">
+        </div>
+        <div class="input-box">
+            <span class="details">Bank Branch</span>
+            <input type="text" formControlName="bank_branch" placeholder="Enter bank branch">
+        </div>
+        <div class="input-box">
+            <span class="details">Bank Address</span>
+            <textarea formControlName="bank_address" placeholder="Enter bank address"></textarea>
+        </div>
+        <div class="input-box">
+            <span class="details">IFSC Code</span>
+            <input type="text" formControlName="ifsc_code" placeholder="Enter IFSC code">
+        </div>
+        <div class="input-box">
+            <span class="details">Account Number</span>
+            <input type="text" formControlName="account_no" placeholder="Enter account number">
+        </div>
+    </div>
+  
+    <!-- Login Details -->
+    <!-- <h2>Login Details</h2>
+    <hr> -->
+    <!-- <div class="user-details">
+        <div class="input-box">
+            <span class="details">Username</span>
+            <input type="text" formControlName="username" placeholder="Enter username" required>
+            <div *ngIf="employeeForm.get('username')?.invalid && (employeeForm.get('username')?.dirty || employeeForm.get('username')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('username')?.errors?.['required']">Username is required.</span>
+            </div>
+        </div>
+        <div class="input-box">
+            <span class="details">Password</span>
+            <input type="password" formControlName="password" placeholder="Enter password" required>
+            <div *ngIf="employeeForm.get('password')?.invalid && (employeeForm.get('password')?.dirty || employeeForm.get('password')?.touched)" class="error">
+                <span *ngIf="employeeForm.get('password')?.errors?.['required']">Password is required.</span>
+            </div>
+        </div>
+    </div> -->
+    <div class="button-row">
+      <button type="submit" class="simple-button primary-button">Save</button>
+      <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+    </div>
+    <!-- Buttons -->
+    <!-- <div class="button">
+        <button type="submit" [disabled]="!employeeForm.valid">Save</button>
+        <button type="button" (click)="close()">Cancel</button>
+    </div> -->
+  </form>
+  </div>

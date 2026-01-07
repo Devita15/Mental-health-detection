@@ -1,0 +1,301 @@
+<div class="page-header">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-12">
+            <form [formGroup]="enquiryForm" (ngSubmit)="addEnquiry()">
+              <div class="d-flex align-items-center border-bottom pb-2 mb-3">
+                <header class="active me-3" style="cursor: pointer;">
+                  <h4><i class="fa fa-edit"></i> Add Enquiry</h4>
+                </header>
+              </div>
+              <div>
+                <h2>Personal Information</h2>
+                <hr>
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="branchName">Branch Name</label>
+                      <input
+                        type="text"
+                        id="branchName"
+                        class="form-control"
+                        formControlName="branchName"
+                        placeholder="Branch Name"
+                        [readonly]="true"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="srlNo">Serial Number</label>
+                      <input
+                        type="text"
+                        id="srlNo"
+                        class="form-control"
+                        formControlName="srlNo"
+                        placeholder="Auto-generated serial number"
+                        [readonly]="true"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="enquiryDate">Enquiry Date</label>
+                      <input
+                        type="date"
+                        id="enquiryDate"
+                        class="form-control"
+                        formControlName="enquiryDate"
+                      />
+                    </div>
+                  </div>
+                </div>
+        
+                <!-- Combined First Name, Last Name, Mobile No. and DOB into one row -->
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="dob">Date of Birth</label>
+                      <input
+                        type="date"
+                        id="dob"
+                        class="form-control"
+                        formControlName="dob"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="firstName">First Name</label>
+                      <input
+                        type="text"
+                        id="firstName"
+                        class="form-control"
+                        formControlName="firstName"
+                        placeholder="Enter First Name"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="lastName">Last Name</label>
+                      <input
+                        type="text"
+                        id="lastName"
+                        class="form-control"
+                        formControlName="lastName"
+                        placeholder="Enter Last Name"
+                      />
+                    </div>
+                  </div>
+                </div>
+        
+                <!-- Combined Mobile No. with passing years in one row -->
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="mobileNo">Mobile No.</label>
+                      <input
+                        type="text"
+                        id="mobileNo"
+                        class="form-control"
+                        formControlName="mobileNo"
+                        placeholder="Enter mobileNo"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="passingYear10th">10th Passing Year</label>
+                      <input
+                        type="number"
+                        id="passingYear10th"
+                        class="form-control"
+                        formControlName="passingYear10th"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="passingYear12th">12th Passing Year</label>
+                      <input
+                        type="number"
+                        id="passingYear12th"
+                        class="form-control"
+                        formControlName="passingYear12th"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <!-- Combined Degree and PG passing years in one row -->
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="courseInterested">Course Interested</label>
+                      <select id="courseInterested" class="form-control" formControlName="courseInterested">
+                        <option value="">Select Course</option>
+                        <option *ngFor="let course of courses" [value]="course.title">{{ course.title }}</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="passingYearDegree">Degree Passing Year</label>
+                      <input
+                        type="number"
+                        id="passingYearDegree"
+                        class="form-control"
+                        formControlName="passingYearDegree"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="passingYearPG">PG Passing Year</label>
+                      <input
+                        type="number"
+                        id="passingYearPG"
+                        class="form-control"
+                        formControlName="passingYearPG"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <!-- Combined "How Do You Know" and "Counsellor Remarks" into one row -->
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="howDoYouKnow">How Do You Know</label>
+                      <input
+                        type="text"
+                        id="howDoYouKnow"
+                        class="form-control"
+                        formControlName="howDoYouKnow"
+                        placeholder="Enter how you know about us"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="enquiryStatus">Enquiry Status</label>
+                      <select id="enquiryStatus" class="form-control" formControlName="enquiryStatus">
+                        <option value="Open">Open</option>
+                        <option value="Closed">Closed</option>
+                        <option value="Active">Active</option>
+                        <option value="Demo">Demo</option>
+                        <option value="Admission">Admission</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="counsellorRemarks">Counsellor Remarks</label>
+                      <input
+                        type="text"
+                        id="counsellorRemarks"
+                        class="form-control"
+                        formControlName="counsellorRemarks"
+                        placeholder="Enter remarks"
+                      />
+                    </div>
+                  </div>
+                </div>
+        
+                <!-- Combined "Interest Level" and "Counsellor Name" into one row -->
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="enquiryInterestLevel">Interest Level</label>
+                      <select
+                        id="enquiryInterestLevel"
+                        class="form-control"
+                        formControlName="enquiryInterestLevel"
+                      >
+                        <option value="Hot">Hot</option>
+                        <option value="Warm">Warm</option>
+                        <option value="Cold">Cold</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="counsellor_name">Counsellor Name</label>
+                      <input
+                        type="text"
+                        id="counsellor_name"
+                        class="form-control"
+                        formControlName="counsellor_name"
+                        placeholder="Counsellor Name"
+                        [readonly]="true"
+                      />
+                    </div>
+                  </div>
+                </div>
+             <!-- College Dropdown Section -->
+  <div class="form-group">
+    <label for="college">College</label>
+    <select id="college" formControlName="college_id" class="form-control">
+      <option value="">Select College</option>
+      <option *ngFor="let college of colleges" [value]="college.college_id">{{ college.college_name }}</option>
+    </select>
+    <button type="button" (click)="openAddCollegeModal()" class="btn btn-link">Add College</button>
+  </div>                 
+                <!-- Combined Counsellor Mobile No. and Follow-Up date -->
+                <div class="row">
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="counsellor_mo_no">Counsellor Mobile Number</label>
+                      <input
+                        type="text"
+                        id="counsellor_mo_no"
+                        class="form-control"
+                        formControlName="counsellor_mo_no"
+                        placeholder="Counsellor Mobile Number"
+                        [readonly]="true"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="nextFollowUpDate">Next Follow-Up Date</label>
+                      <input
+                        type="date"
+                        id="nextFollowUpDate"
+                        class="form-control"
+                        formControlName="nextFollowUpDate"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-4 mb-sm">
+                    <div class="form-group">
+                      <label for="nextFollowUpCounsellor">Next Follow-Up Counsellor</label>
+                      <input
+                        type="text"
+                        id="nextFollowUpCounsellor"
+                        class="form-control"
+                        formControlName="nextFollowUpCounsellor"
+                      />
+                    </div>
+                  </div>
+                </div>
+        
+                <button type="submit" class="btn btn-primary mt-2">Add Enquiry</button>
+              </div>
+            </form>
+            <!-- Add College Modal -->
+<div *ngIf="showAddCollegeForm">
+  <label for="newCollegeName">New College Name</label>
+  <input type="text" id="newCollegeName" [(ngModel)]="newCollegeName" class="form-control" />
+  <button (click)="addCollege()" class="btn btn-primary mt-2">Add College</button>
+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  
+    
+
+
+

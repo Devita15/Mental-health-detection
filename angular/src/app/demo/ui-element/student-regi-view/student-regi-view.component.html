@@ -1,0 +1,309 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<div id="accordion">
+  <div class="card">
+    <div class="card-header" id="headingProfile">
+      <h5 class="mb-0">
+        <button class="btn btn-link" [ngClass]="{'collapsed': activeSection !== 'profile'}" (click)="toggleSection('profile')"
+                [attr.aria-expanded]="activeSection === 'profile'" aria-controls="collapseProfile">
+          <h2><i class="fas fa-user-graduate"></i></h2><h2>Profile</h2>
+          <i [ngClass]="{'fa-caret-down': activeSection !== 'profile', 'fa-caret-up': activeSection === 'profile'}" class="fas"></i>
+        </button>
+      </h5>
+    </div>
+
+    <div id="collapseProfile" class="collapse" [ngClass]="{'show': activeSection === 'profile'}" aria-labelledby="headingProfile" data-parent="#accordion">
+      <div class="card-body">
+        <div class="profile-section" *ngIf="studentData; else loadingTemplate">
+          <div class="profile-left">
+            <!-- <div class="passport-photo">
+              <img *ngIf="studentData?.passport_photo" [src]="getPassportPhotoUrl(studentData.passport_photo)" alt="Student Passport Photo" class="profile-img">
+            </div> -->
+            <hr>
+            <h2 class="profile-name">{{ studentData.first_name }} {{ studentData.middle_name }} {{ studentData.last_name }}</h2>
+            <p class="profile-role">{{ studentData.qualification }}</p>
+            <p class="profile-location">{{ studentData.native_city }}</p>
+            <div class="profile-social">
+              <p>Phone: <span>{{ studentData.mobile_no }}</span></p>
+              <p>Email: <span>{{ studentData.email_id }}</span></p>
+            </div>
+          </div>
+          <div class="profile-right">
+            <div class="personal-info">
+              <h3>Personal Information</h3>
+              <div class="info">
+                <span class="label">Full Name:</span>
+                <span class="value">{{ studentData.first_name }} {{ studentData.middle_name }} {{ studentData.last_name }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Email:</span>
+                <span class="value">{{ studentData.email_id }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Phone:</span>
+                <span class="value">{{ studentData.mobile_no }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Address:</span>
+                <span class="value">{{ studentData.address_for_correspondence }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Native City:</span>
+                <span class="value">{{ studentData.native_city }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Date of Birth:</span>
+                <span class="value">{{ studentData.date_of_birth | date }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Gender:</span>
+                <span class="value">{{ studentData.gender }}</span>
+              </div>
+            </div>
+            <div class="academic-info">
+              <h3>Academic Information</h3>
+              <div class="info">
+                <span class="label">Pursuing:</span>
+                <span class="value">{{ studentData.qualification }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Branch:</span>
+                <span class="value">{{ studentData.branch }}</span>
+              </div>
+              <div class="info">
+                <span class="label">College Name:</span>
+                <span class="value">{{ studentData.college_name }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Percentage in 10:</span>
+                <span class="value">{{ studentData.percentage_in_10 }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Percentage in 12:</span>
+                <span class="value">{{ studentData.percentage_in_12 }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Percentage in Degree:</span>
+                <span class="value">{{ studentData.percentage_in_degree }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Percentage in PG:</span>
+                <span class="value">{{ studentData.percentage_in_pg }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Name of College/Company:</span>
+                <span class="value">{{ studentData.college_name }}</span>
+              </div>
+            </div>
+            <div class="course-info">
+              <h3>Enrolled Course</h3>
+              <div class="info">
+                <span class="label">Course Interested In:</span>
+                <span class="value">{{ studentData.course_name }}</span>
+              </div>
+            </div>
+            <div class="inquiry-info">
+              <h3>Inquiry-Related Information</h3>
+              <div class="info">
+                <span class="label">How Did You Hear About the Institute?</span>
+                <span class="value">{{ studentData.referred_by }}</span>
+              </div>
+            </div>
+            <div class="submission-status">
+              <h3>Submission Status</h3>
+              <div class="info">
+                <span class="label">Submission Status:</span>
+                <span class="value">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ng-template #loadingTemplate>
+          <p *ngIf="isError">Error loading data. Please try again later.</p>
+          <p *ngIf="isLoading && !isError">Loading...</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header" id="headingBookIssues">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" [ngClass]="{'collapsed': activeSection !== 'book-issues'}" (click)="toggleSection('book-issues')"
+                [attr.aria-expanded]="activeSection === 'book-issues'" aria-controls="collapseBookIssues">
+          <h2><i class="fas fa-book"></i></h2><h2>Book Issues</h2>
+          <i [ngClass]="{'fa-caret-down': activeSection !== 'book-issues', 'fa-caret-up': activeSection === 'book-issues'}" class="fas"></i>
+        </button>
+      </h5>
+    </div>
+    <div id="collapseBookIssues" class="collapse" [ngClass]="{'show': activeSection === 'book-issues'}" aria-labelledby="headingBookIssues" data-parent="#accordion">
+      <div class="card-body">
+        <h2>Book-Issue</h2>
+        <table *ngIf="bookIssues && bookIssues.length > 0" class=" table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Book Title</th>
+              <th>Date of Issue</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let bookIssue of bookIssues">
+              <td>{{ bookIssue.issue_id }}</td>
+              <td>{{ bookIssue.title }}</td>
+              <td>{{ bookIssue.date_of_issue | date }}</td>
+              <td>{{ bookIssue.status }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="!bookIssues || bookIssues.length === 0">
+          <p>No book issues found.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header" id="headingAttendance">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" [ngClass]="{'collapsed': activeSection !== 'attendance'}" (click)="toggleSection('attendance')"
+                [attr.aria-expanded]="activeSection === 'attendance'" aria-controls="collapseAttendance">
+          <h2><i class="fas fa-calendar-check"></i></h2><h2>Attendance</h2>
+          <i [ngClass]="{'fa-caret-down': activeSection !== 'attendance', 'fa-caret-up': activeSection === 'attendance'}" class="fas"></i>
+        </button>
+      </h5>
+    </div>
+    <!-- <div id="collapseAttendance" class="collapse" [ngClass]="{'show': activeSection === 'attendance'}" aria-labelledby="headingAttendance" data-parent="#accordion">
+      <div class="card-body">
+        <h2>Attendance Records</h2>
+        <table *ngIf="attendanceRecords && attendanceRecords.length > 0" class="attendance-table table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Batch</th>
+              <th>Student Name</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let record of attendanceRecords; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ record.course_name }}</td>
+              <td>{{ record.first_name }} {{ record.middle_name }} {{ record.last_name }}</td>
+              <td>{{ record.date | date }}</td>
+              <td [ngClass]="{'present': record.status.toLowerCase() === 'present' || record.status.toLowerCase() === 'p', 'absent': record.status.toLowerCase() === 'absent' || record.status.toLowerCase() === 'a'}">
+                {{ record.status }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="!attendanceRecords || attendanceRecords.length === 0" class="no-records">
+          <p>No attendance records found.</p>
+        </div>
+      </div>
+    </div> -->
+    <!-- Add dropdown to select batch -->
+
+
+
+<div id="collapseAttendance" class="collapse" [ngClass]="{'show': activeSection === 'attendance'}" aria-labelledby="headingAttendance" data-parent="#accordion">
+  <div class="card-body">
+    <h2>Attendance Records</h2>
+    <!-- Batch Selector -->
+    <div class="form-group">
+      <label for="batchSelect">Select Batch:</label>
+      <select id="batchSelect" [(ngModel)]="selectedBatch" (change)="onBatchChange()" class="form-control">
+        <option *ngFor="let batch of batches" [value]="batch.batch_id">
+          {{ batch.batch_code }} - {{ batch.course_name }}
+        </option>
+      </select>
+    </div>
+    <table *ngIf="attendanceRecords.length > 0" class="attendance-table table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <!-- <th>Batch</th>
+          <th>Student Name</th> -->
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of attendanceRecords; let i = index">
+          <td>{{ i + 1 }}</td>
+          <!-- <td>{{ record.course_name }}</td>
+          <td>{{ record.first_name }} {{ record.middle_name }} {{ record.last_name }}</td> -->
+          <td>{{ record.date | date }}</td>
+          <td [ngClass]="{'present': record.status.toLowerCase() === 'present' || record.status.toLowerCase() === 'p', 'absent': record.status.toLowerCase() === 'absent' || record.status.toLowerCase() === 'a'}">
+            {{ record.status }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div *ngIf="attendanceRecords.length === 0" class="no-records">
+      <p>No attendance records found.</p>
+    </div>
+  </div>
+</div>
+
+
+  </div>
+  <div class="card">
+    <div class="card-header" id="headingFeesPayment">
+      <h5 class="mb-0">
+        <button class="btn btn-link collapsed" [ngClass]="{'collapsed': activeSection !== 'feespayment'}" (click)="toggleSection('feespayment')"
+                [attr.aria-expanded]="activeSection === 'feespayment'" aria-controls="collapseFeesPayment">
+          <h2><i class="fas fa-money-bill-wave"></i></h2><h2>Fees Payment</h2>
+          <i [ngClass]="{'fa-caret-down': activeSection !== 'feespayment', 'fa-caret-up': activeSection === 'feespayment'}" class="fas"></i>
+        </button>
+      </h5>
+    </div>
+    <div class="page-header">
+      <div style="overflow-x: auto"> <div id="collapseFeesPayment" class="collapse" [ngClass]="{'show': activeSection === 'feespayment'}" aria-labelledby="headingFeesPayment" data-parent="#accordion">
+      <div class="card-body">
+        <h2>Fees Payment Records</h2>
+        <table *ngIf="feesPayments && feesPayments.length > 0" class="fees-payment-table table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Payment ID</th>
+              <th>Payment Date</th>
+              <th>Amount</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Payment Method</th>
+              <th>Transaction ID</th>
+              <th>Invoice ID</th>
+              <th>Due Date</th>
+              <th>Payment Category</th>
+              <th>Received By</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let payment of feesPayments; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ payment.payment_id }}</td>
+              <td>{{ payment.payment_date | date }}</td>
+              <td>{{ payment.amount }}</td>
+              <td>{{ payment.description }}</td>
+              <td>{{ payment.status }}</td>
+              <td>{{ payment.payment_method }}</td>
+              <td>{{ payment.transaction_id }}</td>
+              <td>{{ payment.invoice_id }}</td>
+              <td>{{ payment.due_date | date }}</td>
+              <td>{{ payment.payment_category }}</td>
+              <td>{{ payment.received_by }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="!feesPayments || feesPayments.length === 0">
+          <p>No fees payment records found.</p>
+        </div>
+      </div>
+    </div></div>
+   
+  </div>
+  </div>
+  
+</div>

@@ -1,0 +1,99 @@
+
+
+<div class="page-header">
+    <h3 class="h5 text-primary mb-3">Branch Admin Dashboard</h3>
+    <div class="container-fluid px-4 py-0">
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-4">
+    <!-- Total Branches -->
+    <div class="col">
+      <div class="bg-primary p rounded shadow-sm">
+        <h3 class="h5 text-white mb-3">Total Students</h3>
+        <div class="fs-1 fw-bold text-white">0</div>
+      </div>
+    </div>
+    <!-- Total Enquiries -->
+    <div class="col">
+      <div class="bg-info p rounded shadow-sm">
+        <h3 class="h5 text-white mb-3">Total Enquiries</h3>
+        <div class="fs-1 fw-bold text-white">{{totalCount}}</div>
+      </div>
+    </div>
+    <!-- Total Admissions -->
+    <div class="col">
+      <div class="bg-danger p rounded shadow-sm">
+        <h3 class="h5 text-white mb-3">Total Courses</h3>
+        <div class="fs-1 fw-bold text-white">0</div>
+      </div>
+    </div>
+    <!-- Total Revenue -->
+    <div class="col">
+      <div class="bg-success p rounded shadow-sm">
+        <h3 class="h5 text-white mb-3">Total Revenue</h3>
+        <div class="fs-1 fw-bold text-white">$0</div>
+      </div>
+    </div>
+  </div>
+  </div>
+  </div>
+  <div class="page-header">
+    <h3 class="h5 text-primary mb-3">New Enquiries Report</h3>
+    <div class="container">
+      <!-- Loading Message -->
+      <div *ngIf="isLoading" class="loading text-center">
+        <p class="text-muted">Loading enquiries...</p>
+      </div>
+  
+      <!-- Error Message -->
+      <div *ngIf="errorMessage" class="error alert alert-danger">
+        <p>{{ errorMessage }}</p>
+      </div>
+  
+      <!-- Enquiries Section -->
+      <div class="container-fluid px-4 py-0">
+        <div class="row">
+          <!-- Total Enquiries Card -->
+          <div class="col-md-4">
+            <div class="bg-white p-4 rounded shadow-sm custom-card">
+              <h3 class="h5 text-primary mb-3">Total Enquiries</h3>
+              <p class="text-secondary mb-4">
+                <strong>Today:</strong> {{enquiriesData.total_enquiries.today_count}}
+              </p>
+              <p class="text-secondary mb-4">
+                <strong>This Week:</strong> {{enquiriesData.total_enquiries.week_count}}
+              </p>
+              <p class="text-secondary mb-4">
+                <strong>This Month:</strong> {{enquiriesData.total_enquiries.month_count}}
+              </p>
+            </div>
+          </div>
+  
+          <!-- Enquiries by Counsellor Table -->
+          <div class="col-md-8">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover">
+                <thead class="table-primary">
+                  <tr>
+                    <th>Counsellor Name</th>
+                    <th>Enquiry Count</th>
+                    <th>Over due Follow up</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let counsellor of enquiriesData.enquiries_by_counsellor">
+                    <td>{{ counsellor.counsellor_name }}</td>
+                    <td>{{ counsellor.enquiry_count }}</td>
+                    <td>0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    
+ 
+
+  

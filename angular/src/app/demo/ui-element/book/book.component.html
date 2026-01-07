@@ -1,0 +1,145 @@
+<div class="page-header">
+    <div class="materialTableHeader" style="margin-top: 10px">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterStudents($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon></button>
+          </li>
+          <div
+            class="dropdown"
+            *ngIf="showColumnMenu"
+            [style.position]="'absolute'"
+            [style.top]="'40%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1">
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+  
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab bi bi-download" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddRegistration()" title="ADD">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>add</mat-icon>
+            </button>
+          </li>
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-header">
+    <div style="overflow-x: auto">
+      <table class="table" id="httptrace-table">
+        <thead>
+          <tr >
+            <th *ngIf="isColumnVisible('book_id')" (click)="sort('book_id')">
+              Book ID
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'book_id'" [class.bi-arrow-down]="!reverse && key === 'book_id'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('title')" (click)="sort('title')">
+              Title
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'title'" [class.bi-arrow-down]="!reverse && key === 'title'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('purchase_date')" (click)="sort('purchase_date')">
+              Purchase Date
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'purchase_date'" [class.bi-arrow-down]="!reverse && key === 'purchase_date'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('description')" (click)="sort('description')">
+              Description
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'description'" [class.bi-arrow-down]="!reverse && key === 'description'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('total_stock')" (click)="sort('total_stock')">
+              Total Stock
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'total_stock'" [class.bi-arrow-down]="!reverse && key === 'total_stock'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('issued_copy')" (click)="sort('issued_copy')">
+              Issued Copies
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'issued_copy'" [class.bi-arrow-down]="!reverse && key === 'issued_copy'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('remaining_stock')" (click)="sort('remaining_stock')">
+              Remaining Stock
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'remaining_stock'" [class.bi-arrow-down]="!reverse && key === 'remaining_stock'"></i>
+            </th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let book of filteredStudents">
+            <td *ngIf="isColumnVisible('book_id')">{{ book.book_id }}</td>
+            <td *ngIf="isColumnVisible('title')">{{ book.title }}</td>
+            <td *ngIf="isColumnVisible('purchase_date')">{{ book.purchase_date | date: 'dd/MM/yyyy' }}</td>
+            <td *ngIf="isColumnVisible('description')">{{ book.description }}</td>
+            <td *ngIf="isColumnVisible('total_stock')">{{ book.total_stock }}</td>
+            <td *ngIf="isColumnVisible('issued_copy')">{{ book.issued_copy }}</td>
+            <td *ngIf="isColumnVisible('remaining_stock')">{{ book.remaining_stock }}</td>
+            <td>
+              <div class="dropdown">
+                <button class="custom-btn btn-8">Action<span class="caret"></span> </button>
+                <div class="dropdown-content">
+                  <button class="btn btn-sm" [routerLink]="['/edit-book', book.book_id]">
+                    <i class="fas fa-edit edit">Edit</i>
+                  </button>
+                  <button class="btn btn-sm" [routerLink]="['/give', book.book_id]">
+                    <i class="fas fa-check green">Issued</i>
+                  </button>
+                  <button (click)="deleteBook(book.book_id)">
+                  <i class="fas fa-trash-alt delete"> Delete</i>
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+  </div>

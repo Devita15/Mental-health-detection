@@ -1,0 +1,23 @@
+<li *ngIf="item.url && !item.external" [ngClass]="item.classes" [routerLinkActive]="['active']">
+  <a class="nav-link" [target]="item.target ? '_blank' : '_self'" [routerLink]="[item.url]" (click)="closeOtherMenu($event)">
+    <ng-container *ngIf="item.icon">
+      <span class="pcoded-micon"><i class="feather" [ngClass]="item.icon"></i></span>
+      <span class="pcoded-mtext">{{ item.title }}</span>
+    </ng-container>
+    <ng-container *ngIf="!item.icon">
+      {{ item.title }}
+    </ng-container>
+  </a>
+</li>
+
+<li *ngIf="item.url && item.external" [ngClass]="item.classes">
+  <a [target]="item.target ? '_blank' : '_self'" [href]="item.url">
+    <ng-container *ngIf="item.icon">
+      <span class="pcoded-micon"><i class="feather" [ngClass]="item.icon"></i></span>
+      <span class="pcoded-mtext">{{ item.title }}</span>
+    </ng-container>
+    <ng-container *ngIf="!item.icon">
+      {{ item.title }}
+    </ng-container>
+  </a>
+</li>

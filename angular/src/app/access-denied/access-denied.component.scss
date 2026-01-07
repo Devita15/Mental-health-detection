@@ -1,0 +1,23 @@
+/* Access Denied Page Styles */
+.access-denied {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    background-color: #f8d7da; 
+    color: #721c24; 
+    font-family: Arial, sans-serif;
+  }
+  
+  .access-denied h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .access-denied p {
+    font-size: 1.25rem;
+    margin-top: 0;
+  }
+  

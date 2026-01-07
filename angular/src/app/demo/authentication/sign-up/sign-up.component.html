@@ -1,0 +1,65 @@
+<div class="auth-wrapper d-flex align-items-center min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="row no-gutters">
+            <!-- Right side: Sign-up form -->
+            <div class="col-md-6">
+              <div class="auth-content">
+                <div class="card-body">
+                  <h4 class="mb-3 f-w-400">Change Password</h4>
+
+                  <!-- Success Message -->
+                  <div *ngIf="successMessage" class="alert alert-success">
+                    {{ successMessage }}
+                  </div>
+                  <div *ngIf="errorMessage" class="alert alert-danger">
+                    {{ errorMessage }}
+                  </div>
+
+                  <form [formGroup]="changePasswordForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group">
+                      <label for="currentPassword">Current Password</label>
+                      <input id="currentPassword" type="password" formControlName="currentPassword" class="form-control" required>
+                      <div *ngIf="formControls['currentPassword'].invalid && (formControls['currentPassword'].dirty || formControls['currentPassword'].touched)" class="text-danger">
+                        <small *ngIf="formControls['currentPassword'].errors?.['required']">Current password is required.</small>
+                      </div>
+                    </div>
+                
+                    <div class="form-group">
+                      <label for="newPassword">New Password</label>
+                      <input id="newPassword" type="password" formControlName="newPassword" class="form-control" required>
+                      <div *ngIf="formControls['newPassword'].invalid && (formControls['newPassword'].dirty || formControls['newPassword'].touched)" class="text-danger">
+                        <small *ngIf="formControls['newPassword'].errors?.['required']">New password is required.</small>
+                        <small *ngIf="formControls['newPassword'].errors?.['minlength']">New password must be at least 6 characters long.</small>
+                      </div>
+                    </div>
+                
+                    <button type="submit" class="btn btn-primary" [disabled]="loading">
+                      {{ loading ? 'Changing...' : 'Change Password' }}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <!-- Left side: Introduction -->
+            <div class="col-md-6 d-none d-md-block">
+              <div class="intro-control signup-intro">
+                <div class="intro-control__inner">
+                  <div class="card-body text-center">
+                    <h2>Come join us!</h2>
+                    <div class="auth-image">
+                      <img src="./assets/images/rs2.webp" class="img-fluid" alt="Background Image">
+                    </div>
+                    <!-- <button id="signin-btn" class="btn btn-link mt-3" (click)="navigateToSignIn()">Already have an account? Sign in.</button> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> 
+        </div> 
+      </div> 
+    </div> 
+  </div> 
+</div>

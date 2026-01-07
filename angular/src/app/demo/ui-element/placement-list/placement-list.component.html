@@ -1,0 +1,53 @@
+<div class="page-header">
+    <div class="title">
+      Add/Update Placement
+      <!-- <button class="close" (click)="close()"></button> -->
+    </div>
+  
+    <form [formGroup]="placementForm" (ngSubmit)="save()">
+      <h2>Placement Information</h2>
+      <hr>
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Student Name</span>
+          <input type="text" placeholder="Enter student name" formControlName="student_name" required (input)="onStudentNameInput($event)" />
+          <ul *ngIf="filteredStudents.length">
+            <li *ngFor="let student of filteredStudents" (click)="selectStudent(student)">
+              {{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}
+            </li>
+          </ul>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Company Name</span>
+          <input type="text" placeholder="Enter company name" formControlName="company_name" required />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Job Title</span>
+          <input type="text" placeholder="Enter job title" formControlName="job_title" required />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Salary</span>
+          <input type="number" placeholder="Enter salary" formControlName="salary" required />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Placement Date</span>
+          <input type="date" formControlName="placement_date" required />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Offer Letter</span>
+          <input type="file" (change)="onFileSelected($event)" />
+        </div>
+      </div>
+  
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <!-- <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button> -->
+      </div>
+    </form>
+  </div>
+  

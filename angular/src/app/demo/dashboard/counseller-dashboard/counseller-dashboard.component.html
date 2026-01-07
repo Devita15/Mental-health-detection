@@ -1,0 +1,138 @@
+<div class="row">
+    <div class="col-xl-4 col-12">
+        <div class="box">
+            <div class="box-header">
+                <h4 class="box-title">Report of Enquiries Taken by You</h4>
+            </div>
+            <div class="box-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-50">
+                        <p class="mb-5">Today</p>
+                        <h4 class="fw-500">{{ enquiriesData?.total_enquiries_taken_by_you.today_count }} <i
+                                class="fa fa-arrow-up text-success"></i></h4>
+                    </div>
+                    <div class="me-50">
+                        <p class="mb-5">This Week</p>
+                        <h4 class="fw-500">{{ enquiriesData?.total_enquiries_taken_by_you.week_count }}<i
+                                class="fa fa-arrow-down text-danger"></i></h4>
+                    </div>
+                    <div>
+                        <p class="mb-5">This Month</p>
+                        <h4 class="fw-500">{{ enquiriesData?.total_enquiries_taken_by_you.month_count }}<i
+                                class="fa fa-arrow-up text-success"></i></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-12">
+        <div class="box">
+            <div class="box-header">
+                <h4 class="box-title">Total Branch Enquiries for Today</h4>
+            </div>
+            <div class="box-body">
+                <div class="d-flex align-items-center">
+                    <div class="me-50">
+                        <p class="mb-5">Total</p>
+                        <h4 class="fw-500">{{ enquiriesData?.total_enquiries_of_the_branch_for_today }}<i
+                                class="fa fa-arrow-up text-success"></i></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-xl-12 col-lg-12 col-xxl-12 col-md-12">
+    <div class="card profile-tab">
+        <div class="card-header">
+            <h4 class="card-title">Enquiries for Follow-up</h4>
+        </div>
+
+        <!-- Follow-up Enquiries Section -->
+        <div *ngIf="(followUpEnquiriesForToday ?? []).length > 0">
+            <div class="card-body custom-tab-1">
+                <div class="tab-content">
+                    <div id="my-posts" class="tab-pane fade active show" role="tabpanel">
+                        <div class="table-responsive">
+                            <table class="table table-responsive-md text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">S.No.</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Mobile No</th>
+                                        <th scope="col">Course Interested</th>
+                                        <th scope="col">Enquiry Date</th>
+                                        <th scope="col">Next Follow Up Date</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Iterate over follow-up enquiries -->
+                                    <tr *ngFor="let followUp of followUpEnquiriesForToday">
+                                        <td>{{ followUp.srlNo }}</td>
+                                        <td>{{ followUp.firstName }} {{ followUp.lastName }}</td>
+                                        <td>{{ followUp.mobileNo }}</td>
+                                        <td>{{ followUp.courseInterested }}</td>
+                                        <td>{{ followUp.enquiryDate | date:'short' }}</td>
+                                        <td>{{ followUp.nextFollowUpDate | date: 'short' }}</td>
+                                        <td>{{ followUp.enquiryStatus }}</td>
+                                        <!-- <td><button class="btn btn-info btn-sm" (click)="openFollowUpDetails(followUp.id)">View Enquiry</button></td> -->
+                                        <td><button class="btn btn-sm btn-p btn-circle mx-5 waves-effect waves-light"
+                                                (click)="openFollowUpDetails(followUp.id)"> <i
+                                                    class="fas fa-pen"></i></button></td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Overdue Follow-up Enquiries Section -->
+        <div *ngIf="(overdueFollowUpEnquiries ?? []).length > 0">
+            <div class="card-body custom-tab-1">
+                <div class="tab-content">
+                    <div id="my-posts" class="tab-pane fade active show" role="tabpanel">
+                        <div class="table-responsive">
+                            <table class="table table-responsive-md text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">S.No.</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Mobile No</th>
+                                        <th scope="col">Course Interested</th>
+                                        <th scope="col">Enquiry Date</th>
+                                        <th scope="col">Next Follow Up Date</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Iterate over overdue follow-up enquiries -->
+                                    <tr *ngFor="let overdueFollowUp of overdueFollowUpEnquiries">
+                                        <td>{{ overdueFollowUp.srlNo }}</td>
+                                        <td>{{ overdueFollowUp.firstName }} {{ overdueFollowUp.lastName }}</td>
+                                        <td>{{ overdueFollowUp.mobileNo }}</td>
+                                        <td>{{ overdueFollowUp.courseInterested }}</td>
+                                        <td>{{ overdueFollowUp.enquiryDate | date:'short' }}</td>
+                                        <td>{{ overdueFollowUp.nextFollowUpDate | date: 'short' }}</td>
+                                        <td>{{ overdueFollowUp.enquiryStatus }}</td>
+                                        <td><button class="btn btn-sm btn-p btn-circle mx-5 waves-effect waves-light"
+                                                (click)="openFollowUpDetails(overdueFollowUp.id)"> <i
+                                                    class="fas fa-pen"></i></button></td>
+
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

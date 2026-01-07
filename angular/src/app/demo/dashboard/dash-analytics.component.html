@@ -1,0 +1,481 @@
+<!-- <div *ngIf="successMessage" class="alert alert-success">
+  {{ successMessage }}
+</div>
+<div>
+  <h4>Profound Edutech:{{profileData. branch }}</h4>
+</div>
+<div class="page-header">
+<div class="row">
+  <div class="col-md-12">
+    <div class="cards-container" *ngIf="analyticsData">
+      <div class="card c1" *ngIf="analyticsData.totalStudents !== undefined">
+    
+        <div class="icon-circle">
+          <img src="/assets/images/slider/img1.png" alt="Slider Image">
+        </div>
+        <h2>Total Students</h2>
+        <p>{{ analyticsData.totalStudents }}</p>
+      </div>
+      <div class="card c2" *ngIf="analyticsData.totalTeachers !== undefined">
+        <div class="icon-circle">
+          <img src="/assets/images/slider/img3.png" alt="Slider Image">
+        </div>
+        <h2>Total Teachers</h2>
+        <p>{{ analyticsData.totalTeachers }}</p>
+      
+      </div>
+      <div class="card c3" *ngIf="analyticsData.totalCourses !== undefined">
+        <div class="icon-circle">
+          <img src="/assets/images/slider/img2.png" alt="Slider Image">
+        </div>
+        <h2>Total Courses</h2>
+        <p>{{ analyticsData.totalCourses }}</p>
+        
+      </div>
+      <div class="card c4" *ngIf="analyticsData.totalBatches !== undefined">
+        <div class="icon-circle">
+          <img src="/assets/images/slider/img5.png" alt="Slider Image" height="48px">
+        </div>
+        <h2>Total Batches</h2>
+        <p>{{ analyticsData.totalBatches }}</p>
+  
+      </div>
+      <div class="card" *ngIf="analyticsData.totalFeesCollected !== undefined">
+        <div class="icon-circle">
+          <i class="fas fa-coins" style="color: rgba(17, 240, 9, 0.904); font-size:44px"></i>
+        </div>
+        <h2 style="color: black;">Total Fees Collected</h2>
+        <p style="color: #4099ff;">{{ analyticsData.totalFeesCollected | currency:'INR' }}</p>
+        
+      </div>
+      <div class="card" *ngIf="analyticsData.totalExpenses !== undefined">
+        <div class="icon-circle">
+          <i class="fas fa-money-bill-alt" style="color: rgba(240, 224, 9, 0.904); font-size:44px"></i>
+        </div>
+        <h2 style="color: black;">Total Expenses</h2>
+        <p style="color: #2ed8b6;">{{ analyticsData.totalExpenses | currency:'INR' }}</p>
+  
+      </div>
+      <div class="card" *ngIf="analyticsData.totalRemainingFees !== undefined">
+        <div class="icon-circle">
+          <i class="fas fa-money-bill-wave" style="color: rgba(255, 99, 71, 0.9); font-size:44px"></i>
+        </div>
+        <h2 style="color: black;">Total Remaining Fees</h2>
+        <p style="color:#ffb64d ;">{{ analyticsData.totalRemainingFees | currency:'INR' }}</p>
+        <hr class="line" />
+      </div>
+    </div>
+  </div>
+</div> -->
+
+  <!-- order-card start -->
+  <!-- @for (card of cards; track card) {
+    <div class="col-md-6 col-xl-3">
+      <app-card [hidHeader]="true" cardClass="{{ card.background }} order-card">
+        <h6 class="text-white">{{ card.title }}</h6>
+        <h2 class="text-end text-white">
+          <i class="feather {{ card.icon }} float-start"></i>
+          <span>{{ card.number }}</span>
+        </h2>
+        <p class="m-b-0">
+          {{ card.text }}
+          <span class="float-end">{{ card.no }}</span>
+        </p>
+      </app-card>
+    </div>
+  } -->
+  <!-- order-card end -->
+  <!-- <div class="row"> -->
+  <!-- account-section start -->
+  <!-- <div class="col-xl-6 col-md-12">
+    <app-card class="cardT" cardTitle="Event Calendar" [options]="false">
+      <div class="event-section">
+        <div *ngIf="showDetailView" class="event-details-container">
+          <div class="title">Event Calendar</div>
+          <div class="event-details">
+            <div class="event-image">
+              <img *ngIf="currentEventDetails.image_path" [src]="'http://localhost:8099' + currentEventDetails?.image_path" alt="Event Image">
+            </div>
+            <div class="personal-info">
+              <div class="info">
+                <span class="label">Branch:</span>
+                <span class="value">{{ currentEventDetails?.branch }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Title:</span>
+                <span class="value">{{ currentEventDetails?.title }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Type:</span>
+                <span class="value">{{ currentEventDetails?.type }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Date Start:</span>
+                <span class="value">{{ currentEventDetails?.date_start }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Date End:</span>
+                <span class="value">{{ currentEventDetails?.date_end }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Description:</span>
+                <span class="value">{{ currentEventDetails?.description }}</span>
+              </div>
+              <div class="info">
+                <span class="label">Created By:</span>
+                <span class="value">{{ currentEventDetails?.created_by }}</span>
+              </div>
+              <button mat-raised-button color="primary" class="simple-button primary-button" (click)="close()">Close</button>
+            </div>
+          </div>
+        </div>
+        <div class=""><div *ngIf="!showForm && !showDetailView">
+          <full-calendar class="" [options]="calendarOptions"></full-calendar>
+        </div></div>
+      
+      </div>
+    </app-card>
+  </div>
+  <div class="col-xl-6 col-md-12"> 
+    <div class="row">
+      <div class="col-md-10">
+        <app-card [hidHeader]="true">
+             <div class="page-header">
+    <div class="notification-section">
+      <div class="title">
+        <i class="fas fa-bell"></i>
+        Notifications
+        <span class="blinking-dot"></span>
+      </div>
+      <hr>
+      <div class="notification-container">
+        <button (click)="showSection('lowStockBooks')">Low Stock Books</button>
+        <button (click)="showSection('upcomingEvents')">Upcoming Events</button>
+        <button (click)="showSection('dueFees')">Missed/Upcoming Payments</button>
+        
+        <div class="content-container">
+          <div *ngIf="activeSection === 'lowStockBooks'">
+            <div *ngFor="let book of lowStockBooks">
+              <span>The book "{{ book.title }}" has only {{ book.remaining_stock }} copies remaining in stock.</span>
+              <hr>
+            </div>
+          </div>
+    
+          <div *ngIf="activeSection === 'upcomingEvents'">
+            <div *ngFor="let event of events">
+              <span>Upcoming Event: "{{ event.title }}" at {{ event.branch }} from {{ event.date_start | date: 'short' }} to {{ event.date_end | date: 'short' }}.</span>
+              <hr>
+            </div>
+          </div>
+    
+          <div *ngIf="activeSection === 'dueFees'">
+            <div *ngFor="let student of dueFees">
+              <div *ngIf="isMissedPayment(student)">
+                <span>{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }} has missed a fee payment due on {{ student.installment1_date | date: 'shortDate' }}.</span>
+                <hr>
+              </div>
+              <div *ngIf="isApproachingDueDate(student)">
+                <span>{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }} has a fee installment due on {{ student.installment1_date | date: 'shortDate' }}.</span>
+                <hr>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+        </app-card>
+      </div>
+    </div>
+  </div>  -->
+
+  <!-- <div class="col-md-12 col-lg-4">
+    <app-card
+      [hidHeader]="true"
+      cardClass="seo-card"
+      blockClass="seo-statustic"
+      footerClass="seo-chart border border-top-0 p-0 overflow-hidden"
+      [isCardFooter]="true"
+    >
+      <i class="feather icon-save f-20 text-c-red"></i>
+      <h5 class="mb-1">65%</h5>
+      <p>Memory</p>
+      <div class="app-card-footer">
+        <apx-chart
+          [series]="chartOptions_3.series!"
+          [chart]="chartOptions_3.chart!"
+          [stroke]="chartOptions_3.stroke!"
+          [dataLabels]="chartOptions_3.dataLabels!"
+          [colors]="chartOptions_3.colors!"
+          [fill]="chartOptions_3.fill!"
+          [tooltip]="chartOptions_3.tooltip!"
+          [yaxis]="chartOptions_3.yaxis!"
+        ></apx-chart>
+      </div>
+    </app-card>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <app-card [hidHeader]="true" blockClass="text-center">
+      <i class="fa fa-envelope-open text-c-blue d-block f-40"></i>
+      <h4 class="m-t-20">
+        <span class="text-c-blue">8.62k</span>
+        Subscribers
+      </h4>
+      <p class="m-b-20">Your main list is growing</p>
+      <button class="btn btn-primery btn-sm btn-round">Manage List</button>
+    </app-card>
+  </div>
+  <div class="col-md-6 col-lg-4">
+    <app-card [hidHeader]="true" blockClass="text-center">
+      <i class="fab fa-twitter text-c-green d-block f-40"></i>
+      <h4 class="m-t-20">
+        <span class="text-c-green">+40</span>
+        Followers
+      </h4>
+      <p class="m-b-20">Your main list is growing</p>
+      <button class="btn btn-success btn-sm btn-round">Check Theme Out</button>
+    </app-card>
+  </div> -->
+  <!-- account-section end -->
+
+  <!-- conversion-section start -->
+  <!-- <div class="col-lg-4 col-md-12">
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+      <h6>Conversions</h6>
+      <h4 class="m-0">
+        0.85%
+        <span class="text-c-blue ms-2">
+          <i class="feather icon-arrow-up"></i>
+          0.50%
+        </span>
+      </h4>
+      <span>Purchased</span>
+      <div class="app-card-footer"></div>
+    </app-card>
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+      <h6>Conversions</h6>
+      <h4 class="m-0">
+        0.85%
+        <span class="text-c-red ms-2">
+          <i class="feather icon-arrow-up"></i>
+          0.50%
+        </span>
+      </h4>
+      <span>Purchased</span>
+      <div class="app-card-footer"></div>
+    </app-card>
+    <app-card [hidHeader]="true" footerClass="border border-top-0 p-0 overflow-hidden" [isCardFooter]="true">
+      <h6>Conversions</h6>
+      <h4 class="m-0">
+        0.85%
+        <span class="text-c-green ms-2">
+          <i class="feather icon-arrow-up"></i>
+          0.50%
+        </span>
+      </h4>
+      <span>Purchased</span>
+      <div class="app-card-footer"></div>
+    </app-card>
+  </div>
+  <div class="col-lg-8 col-md-12">
+    <app-card cardTitle="Activity Feed" blockClass="m-t-10" [options]="false">
+      <ul class="feed-blog ps-0">
+        <li class="active-feed">
+          <div class="feed-user-img">
+            <img src="assets/images/user/avatar-4.jpg" class="img-radius" alt="User-Profile-Image" />
+          </div>
+          <h6>
+            <span class="badge bg-danger">File</span>
+            Eddie uploaded new files:
+            <small class="text-muted ms-1">2 hours ago</small>
+          </h6>
+          <p class="m-b-15 m-t-15">
+            hii
+            <b>&#64;everone</b>
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy
+            text ever since the 1500s.
+          </p>
+          <div class="row">
+            @for (image of images; track image) {
+              <div class="col-auto text-center">
+                <img src="{{ image.src }}" alt="img" class="img-fluid wid-100" />
+                <h6 class="m-t-15 m-b-0">{{ image.title }}</h6>
+                <p class="text-muted m-b-0">
+                  <small>{{ image.size }}</small>
+                </p>
+              </div>
+            }
+          </div>
+        </li>
+        <li class="diactive-feed">
+          <div class="feed-user-img">
+            <img src="assets/images/user/avatar-2.jpg" class="img-radius" alt="User-Profile-Image" />
+          </div>
+          <h6>
+            <span class="badge bg-success">Task</span>
+            Sarah marked the Pending Review:
+            <span class="text-c-green">Trash Can Icon Design</span>
+            <small class="text-muted">2 hours ago</small>
+          </h6>
+        </li>
+        <li class="diactive-feed">
+          <div class="feed-user-img">
+            <img src="assets/images/user/avatar-1.jpg" class="img-radius" alt="User-Profile-Image" />
+          </div>
+          <h6>
+            <span class="badge bg-primary">comment</span>
+            abc posted a task:
+            <span class="text-c-green">Design a new Homepage</span>
+            <small class="text-muted">6 hours ago</small>
+          </h6>
+          <p class="m-b-15 m-t-15">
+            hii
+            <b>&#64;everone</b>
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy
+            text ever since the 1500s.
+          </p>
+        </li>
+      </ul>
+    </app-card>
+  </div> -->
+  <!-- conversion-section end -->
+  <!-- <div class="col-md-12">
+    <app-card cardTitle="Campaign Monitor" cardClass="tab-card tab-content" blockClass="nav-fill" [options]="false">
+      <ul ngbNav #nav="ngbNav" aria-busy="true" class="nav-pills">
+        <li [ngbNavItem]="1" class="flex">
+          <a ngbNavLink>
+            <i class="fa fa-home m-r-10"></i>
+            Home
+          </a>
+          <ng-template ngbNavContent>
+            <div class="table-responsive">
+              <app-product-sale></app-product-sale>
+            </div>
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="2" class="flex">
+          <a ngbNavLink>
+            <i class="fa fa-key m-r-10"></i>
+            Security
+          </a>
+          <ng-template ngbNavContent>
+            <app-product-sale></app-product-sale>
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="3" class="flex">
+          <a ngbNavLink>
+            <i class="fa fa-play-circle m-r-10"></i>
+            Entertainment
+          </a>
+          <ng-template ngbNavContent>
+            <app-product-sale></app-product-sale>
+          </ng-template>
+        </li>
+        <li [ngbNavItem]="4" class="flex">
+          <a ngbNavLink>
+            <i class="fa fa-database m-r-10"></i>
+            Big Data
+          </a>
+          <ng-template ngbNavContent>
+            <app-product-sale></app-product-sale>
+          </ng-template>
+        </li>
+      </ul>
+      <div [ngbNavOutlet]="nav" class="mt-2"></div>
+    </app-card>
+  </div> -->
+  <!-- Your existing HTML content -->
+
+
+  <!-- <div>
+    <h2>Attendance Tracker</h2>
+    
+    <label for="batchSelect">Select Batch:</label>
+    <select id="batchSelect" (change)="onBatchChange($event)">
+      <option *ngFor="let batch of batches" [value]="batch.batch_id">{{ batch.batch_name }}</option>
+    </select>
+    
+    <div *ngIf="selectedBatch">
+      <h3>Students</h3>
+      <ul>
+        <li *ngFor="let student of students">{{ student.name }}</li>
+      </ul>
+  
+      <h3>Attendance Records</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Student ID</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of attendanceRecords">
+            <td>{{ record.date }}</td>
+            <td>{{ record.student_id }}</td>
+            <td>{{ record.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+  
+      <label for="fileUpload">Upload Attendance File:</label>
+      <input type="file" id="fileUpload" (change)="onFileChange($event)" />
+      <button (click)="uploadFile()">Upload</button>
+      
+      <button (click)="downloadSpreadsheet()">Download Spreadsheet</button>
+    </div>
+  </div> -->
+   <div class="page-header">
+  <div class="container-fluid px-4 py-0">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-4">
+      <!-- Total Branches -->
+      <div class="col">
+        <div class="bg-primary p-4 rounded shadow-sm">
+          <h3 class="h5 text-white mb-3">Total Branches</h3>
+          <div class="fs-1 fw-bold text-white">{{totalBranches}}</div>
+        </div>
+      </div>
+      <!-- Total Enquiries -->
+      <div class="col">
+        <div class="bg-info p-4 rounded shadow-sm">
+          <h3 class="h5 text-white mb-3">Total Enquiries</h3>
+          <div class="fs-1 fw-bold text-white">{{ totalEnquiries }}</div>
+        </div>
+      </div>
+      <!-- Total Admissions -->
+      <div class="col">
+        <div class="bg-danger p-4 rounded shadow-sm">
+          <h3 class="h5 text-white mb-3">Total Admissions</h3>
+          <div class="fs-1 fw-bold text-white">{{ totalAdmissions }}</div>
+        </div>
+      </div>
+      <!-- Total Revenue -->
+      <div class="col">
+        <div class="bg-success p-4 rounded shadow-sm">
+          <h3 class="h5 text-white mb-3">Total Revenue</h3>
+          <div class="fs-1 fw-bold text-white">$0</div>
+        </div>
+      </div>
+    </div>
+    <!-- Branch Enquiries Section -->
+    <div class="branch-enquiries">
+      <div class="branch-cards" *ngIf="branchEnquiries.length > 0">
+        <div class="branch-card" *ngFor="let enquiry of branchEnquiries" class="col">
+          <div class="bg-white p-6 rounded shadow-sm custom-card" style="padding: 20px;">
+            <h3 class="h5 text-dark mb-3">{{ enquiry.branch_name }}</h3>
+            <p class="fs-0 text-dark">Enquiries: <span class="fw-bold">{{ enquiry.total_count }}</span></p>
+            <p class="fs-0 text-dark">Today's Enquiries: <span class="fw-bold">{{ enquiry.today_count }}</span></p>
+            <p class="fs-0 text-dark">Overdue Follow-ups: <span class="fw-bold">0</span></p>
+            <p class="fs-0 text-dark">Total Admissions: <span class="fw-bold">0</span></p>
+          </div>
+        </div>
+      </div>
+      <p *ngIf="branchEnquiries.length === 0" class="text-center">No data available</p>
+    </div>
+  </div>
+  </div>
+
+
+
+

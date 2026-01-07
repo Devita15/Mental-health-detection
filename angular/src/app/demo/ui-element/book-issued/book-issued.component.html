@@ -1,0 +1,135 @@
+<div class="page-header">
+    <div class="materialTableHeader" style="margin-top: 10px">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+            <h2><b>Issued Books..</b></h2>
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterStudents($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon></button>
+          </li>
+  <div class="dropdown"
+            *ngIf="showColumnMenu"
+            [style.position]="'absolute'"
+            [style.top]="'40%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+  
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab bi bi-download" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-header">
+    <div style="overflow-x: auto">
+      <table class="table" id="httptrace-table">
+        <thead>
+          <tr>
+            <th *ngIf="isColumnVisible('issue_id')" (click)="sort('issue_id')">
+              Issue ID
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'issue_id'" [class.bi-arrow-down]="!reverse && key === 'issue_id'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('student_first_name  student_last_name')" (click)="sort('student_first_name  student_last_name')">
+              Name
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'student_first_name  student_last_name'" [class.bi-arrow-down]="!reverse && key === 'student_first_name  student_last_name'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('book_title')" (click)="sort('book_title')">
+              Book Title
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'book_title'" [class.bi-arrow-down]="!reverse && key === 'book_title'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('issued_by')" (click)="sort('issued_by')">
+              Issued By
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'issued_by'" [class.bi-arrow-down]="!reverse && key === 'issued_by'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('date_of_issue')" (click)="sort('date_of_issue')">
+              Issued Date
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'date_of_issue'" [class.bi-arrow-down]="!reverse && key === 'date_of_issue'"></i>
+            </th>
+           
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of filteredStudents">
+            <td *ngIf="isColumnVisible('issue_id')">{{ student.issue_id }}</td>
+            <td *ngIf="isColumnVisible('student_first_name  student_last_name')">{{ student.student_first_name }} {{ student.student_last_name }}</td>
+            <td *ngIf="isColumnVisible('book_title')">{{ student.book_title }}</td>
+            <td *ngIf="isColumnVisible('issued_by')">{{ student.issue_by }}</td>
+            <td *ngIf="isColumnVisible('date_of_issue')">{{ student.date_of_issue | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <span *ngIf="student.status === 'returned'" style="color:red">{{ student.status }}</span>
+              <span *ngIf="student.status !== 'returned'" style="color: rgb(41, 224, 24)">{{ student.status }}</span>
+            </td>
+            <td>
+              <div class="dropdown">
+                <button class="custom-btn btn-8">Action <span class="caret"></span></button>
+                <div class="dropdown-content">
+        
+                  <button class="btn btn-sm" (click)="deleteStudent(student)">
+                    <i class="fas fa-trash-alt delete"> Delete</i>
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+  </div>
+  
+  
+  
+  

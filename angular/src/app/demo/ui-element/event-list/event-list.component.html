@@ -1,0 +1,151 @@
+<div class="page-header">
+  
+    <div class="materialTableHeader">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+           
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterEvent($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon>
+            </button>
+          </li>
+          <div
+            *ngIf="showColumnMenu"
+            class="dropdown"
+            [style.position]="'absolute'"
+            [style.top]="'50%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1">
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddEvent()" title="ADD">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>add</mat-icon>
+            </button>
+          </li>
+          <!-- <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </li> -->
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-header">
+    <div style="overflow-x: auto">
+      <table class="table" id="httptrace-table">
+        <thead>
+          <tr>
+            <th *ngIf="isColumnVisible('branch')" (click)="sort('branch')"> Branch
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'branch'" [class.bi-arrow-down]="!reverse && key === 'branch'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('title')" (click)="sort('title')"> Title
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'title'" [class.bi-arrow-down]="!reverse && key === 'title'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('type')" (click)="sort('type')"> Type
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'type'" [class.bi-arrow-down]="!reverse && key === 'type'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('date_start')" (click)="sort('date_start')"> Start Date
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'date_start'" [class.bi-arrow-down]="!reverse && key === 'date_start'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('date_end')" (click)="sort('date_end')"> End Date
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'date_end'" [class.bi-arrow-down]="!reverse && key === 'date_end'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('description')" (click)="sort('description')"> Description
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'description'" [class.bi-arrow-down]="!reverse && key === 'description'"></i>
+            </th>
+            <!-- <th *ngIf="isColumnVisible('image_path')" (click)="sort('image_path')"> Image
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'image_path'" [class.bi-arrow-down]="!reverse && key === 'image_path'"></i>
+            </th> -->
+            <th *ngIf="isColumnVisible('created_by')" (click)="sort('created_by')"> Created By
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'created_by'" [class.bi-arrow-down]="!reverse && key === 'created_by'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('created_at')" (click)="sort('created_at')"> Created At
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'created_at'" [class.bi-arrow-down]="!reverse && key === 'created_at'"></i>
+            </th>
+            <th> Actions </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let event of filteredEvents">
+            <td *ngIf="isColumnVisible('branch')">{{ event.branch }}</td>
+            <td *ngIf="isColumnVisible('title')">{{ event.title }}</td>
+            <td *ngIf="isColumnVisible('type')">{{ event.type }}</td>
+            <td *ngIf="isColumnVisible('date_start')">{{ event.date_start | date: 'yyyy-MM-dd' }}</td>
+            <td *ngIf="isColumnVisible('date_end')">{{ event.date_end | date: 'yyyy-MM-dd' }}</td>
+            <td *ngIf="isColumnVisible('description')">{{ event.description }}</td>
+            <!-- <td *ngIf="isColumnVisible('image_path')">
+              <img *ngIf="event.image_path" [src]="'http://localhost:8057' + event.image_path" alt="Event Image" style="width: 50px; height: 50px;">
+            </td> -->
+            <td *ngIf="isColumnVisible('created_by')">{{ event.created_by }}</td>
+            <td *ngIf="isColumnVisible('created_at')">{{ event.created_at | date: 'yyyy-MM-dd' }}</td>
+            <td>
+              <div class="dropdown">
+                <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+                <div class="dropdown-content">
+                  <button class="btn btn-sm" (click)="deleteEvent(event.event_id)">
+                    <i class="fas fa-trash-alt delete"> Delete</i>
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+  </div>
+  

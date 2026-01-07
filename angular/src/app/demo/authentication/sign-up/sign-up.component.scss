@@ -1,0 +1,76 @@
+
+.auth-wrapper {
+  font-family: Poppins,sans-serif;
+  background: linear-gradient(
+      rgba(0, 0, 0, 0), 
+      rgba(0, 0, 0, 0)
+    ),
+    url('/assets/images/gr.jpg'); 
+  
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+h2{
+  font-size: 38px;
+  font-family:Poppins,sans-serif !important;
+}
+.container .forms-container {
+  order: 2;
+  width: 100%;
+  height: 50vh;
+}
+.container .forms-container .form-control {
+  position: absolute;
+  height: 50vh;
+}
+.container .forms-container .form-control.signup-form {
+  left: 0%;
+  margin-top: 70px;
+}
+.container .intros-container {
+  order: 1;
+  width: 100%;
+  left: 0%;
+  height: 40vh;
+}
+.container .intros-container .intro-control {
+  position: absolute;
+  height: 40vh;
+}
+.card{
+  transform: translateX(1%);
+  height: 400px !important;
+
+}
+.c1 {
+  transform: translateX(150%);
+  height: 400px !important;
+  background: linear-gradient(170deg, white, white);
+}
+.change .intros-container .intro-control #signin-btn {
+  background-color: #2563eb;
+}
+.change .intros-container .intro-control.signin-intro {
+  opacity: 0;
+  z-index: 1;
+}
+.change .intros-container .intro-control.signup-intro {
+  opacity: 1;
+  z-index: 2;
+}
+#signin-btn{
+  background: #1a85ff;
+  border: #1a85ff;
+  color: white;
+  border-radius: 5px;
+}
+.auth-image{
+  height: 223px !important;
+}

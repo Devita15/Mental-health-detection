@@ -1,0 +1,225 @@
+<div *ngIf="!showDetailView">
+    <div class="page-header">
+      
+      <div class="materialTableHeader">
+        <div class="left">
+          <ul class="header-buttons-left ms-0">
+            <li class="tbl-title">
+            </li>
+            <li class="tbl-search-box">
+              <label for="search-input">
+                <i class="material-icons search-icon">search</i>
+              </label>
+              <input
+                type="text"
+                class="browser-default search-field"
+                placeholder="Search"
+                aria-label="Search box"
+                (input)="filterBatches($event)"
+              />
+            </li>
+          </ul>
+        </div>
+        <ul class="tbl-export-btn">
+          <!-- <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleView('table')" title="List View">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_list</mat-icon>
+            </button>
+          </li> -->
+          <!-- <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleView('grid')" title="Grid View">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_module</mat-icon>
+            </button>
+          </li> -->
+        </ul>
+        <div class="right">
+          <ul class="tbl-export-btn">
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon>view_column</mat-icon>
+              </button>
+            </li>
+            <div
+              *ngIf="showColumnMenu"
+              class="dropdown"
+              [style.position]="'absolute'"
+              [style.top]="'50%'"
+              [style.left]="'10%'"
+              [style.zIndex]="1"
+            >
+              <ul class="dropdown">
+                <li *ngFor="let column of columns">
+                  <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                  {{ column.name }}
+                </li>
+              </ul>
+            </div>
+            <!-- <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+              </button>
+            </li> -->
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon class="bi bi-print">print</mat-icon>
+              </button>
+            </li>
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon class="bi bi-download">download</mat-icon>
+              </button>
+            </li>
+            <!-- <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddBatch()" title="ADD">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon>add</mat-icon>
+              </button>
+            </li> -->
+            <!-- <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon>refresh</mat-icon>
+              </button>
+            </li> -->
+            <li>
+              <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+                <img
+                  src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                  alt="Export to XLSX"
+                />
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div style="overflow-x: auto">
+    
+        <table *ngIf="tableView === 'table'" class="table" id="httptrace-table">
+          <thead>
+            <tr>
+              <th *ngIf="isColumnVisible('batch_code')" (click)="sort('batch_code')" class="sortable-column">
+                Batch Code
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'batch_code'" [class.bi-arrow-down]="!reverse && key === 'batch_code'"></i>
+              </th>
+              <th *ngIf="isColumnVisible('course_name')" (click)="sort('course_name')" class="sortable-column">
+                Course Name
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'course_name'" [class.bi-arrow-down]="!reverse && key === 'course_name'"></i>
+              </th>
+              <th *ngIf="isColumnVisible('start_date')" (click)="sort('start_date')" class="sortable-column">
+                Start Date
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'start_date'" [class.bi-arrow-down]="!reverse && key === 'start_date'"></i>
+              </th>
+              <th *ngIf="isColumnVisible('batch_completion_date')" (click)="sort('batch_completion_date')" class="sortable-column">
+                Completion Date
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'batch_completion_date'" [class.bi-arrow-down]="!reverse && key === 'batch_completion_date'"></i>
+              </th>
+              <th *ngIf="isColumnVisible('updated_by')" (click)="sort('updated_by')" class="sortable-column">
+                Updated By
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'updated_by'" [class.bi-arrow-down]="!reverse && key === 'updated_by'"></i>
+              </th>
+              <th *ngIf="isColumnVisible('branch')" (click)="sort('branch')" class="sortable-column">
+                Branch
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'branch'" [class.bi-arrow-down]="!reverse && key === 'branch'"></i>
+              </th>
+              <th *ngIf="isColumnVisible('teacher_name')" (click)="sort('teacher_name')" class="sortable-column">
+                Teacher
+                <i class="bi" [class.bi-arrow-up]="reverse && key === 'teacher_name'" [class.bi-arrow-down]="!reverse && key === 'teacher_name'"></i>
+              </th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let batch of dataSource.data">
+              <td *ngIf="isColumnVisible('batch_code')">{{ batch.batch_code }}</td>
+              <td *ngIf="isColumnVisible('course_name')">{{ batch.course_name }}</td>
+              <td *ngIf="isColumnVisible('start_date')">{{ batch.start_date | date: 'yyyy-MM-dd' }}</td>
+              <td *ngIf="isColumnVisible('batch_completion_date')">{{ batch.batch_completion_date | date: 'yyyy-MM-dd'}}</td>
+              <td *ngIf="isColumnVisible('updated_by')">{{ batch.updated_by }}</td>
+              <td *ngIf="isColumnVisible('branch')">{{ batch.branch }}</td>
+              <td *ngIf="isColumnVisible('teacher_name')">{{ batch.teacher_name }}</td>
+              <td>
+                <div class="dropdown">
+                  <button class="custom-btn btn-8"> Action<span class="caret"></span> </button>
+                  <div class="dropdown-content">
+                    <button class="btn btn-sm" (click)="viewBatch(batch)">View</button>
+                    <!-- Other actions like Edit and Delete -->
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+    
+        <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" showFirstLastButtons (page)="onPageChange($event)"></mat-paginator>
+      </div>
+      </div>
+      <div class="page-header">
+      <div class="view-container" *ngIf="showDetailView">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Course Name</td>
+              <td>{{ selectedBatch?.course_name }}</td>
+            </tr>
+            <tr>
+              <td>Batch Code</td>
+              <td>{{ selectedBatch?.batch_code }}</td>
+            </tr>
+            <tr>
+              <td>Start Date</td>
+              <td>{{ selectedBatch?.start_date }}</td>
+            </tr>
+            <tr>
+              <td>Completion Date</td>
+              <td>{{ selectedBatch?.batch_completion_date }}</td>
+            </tr>
+            <tr>
+              <td>Updated By</td>
+              <td>{{ selectedBatch?.updated_by }}</td>
+            </tr>
+            <tr>
+              <td>Branch</td>
+              <td>{{ selectedBatch?.branch }}</td>
+            </tr>
+            <tr>
+              <td>Teacher</td>
+              <td>{{ selectedBatch?.teacher_name }}</td>
+            </tr>
+          </tbody>
+        </table>
+      
+        <h3>Enrolled Students:</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Student Type</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of students">
+              <td>{{ student.name }}</td>
+              <td>{{ student.student_type }}</td>
+            </tr>
+          </tbody>
+        </table>
+      
+        <button class="btn btn-sm close-button" (click)="closeBatchView()">Close</button>
+      </div>
+      </div>
+      
+    

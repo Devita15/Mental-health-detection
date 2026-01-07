@@ -1,0 +1,63 @@
+
+<div class="page-header">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="batches-list form-container">
+          <h3>Batches List</h3>
+          <ul>
+            <li *ngFor="let batch of batches" (click)="selectBatch(batch)">
+              {{ batch.batch_code }} - {{ batch.course_name }}
+            </li>
+          </ul>
+          <button class="btn btn-primary" (click)="toggleAddStudentForm()">Add Student</button>
+        </div>
+        <div *ngIf="showAddStudentForm" class="add-student-form">
+          <h3>Add Student to Batch</h3>
+          <form (ngSubmit)="addStudentToBatch()">
+            <div class="user-details">
+              <div class="input-box">
+                <span class="details">Student Name</span>
+                <input type="text" placeholder="Enter student name" formControlName="student_name" required (input)="onStudentNameInput($event)" />
+                <ul *ngIf="filteredStudents.length" class="dropdown-list">
+                  <li *ngFor="let student of filteredStudents" (click)="selectStudent(student)">
+                    {{ student.first_name }} {{ student.middle_name }} {{ student.last_name }} ({{ student.source }} - ID: {{ student.id }})
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Student</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div *ngIf="selectedBatch" class="batch-details form-container table">
+          <h2>Batch Details: {{ selectedBatch.batch_code }}</h2>
+          <p><strong>Course Name:</strong> {{ selectedBatch.course_name }}</p>
+          <p><strong>Teacher Name:</strong> {{ selectedBatch.teacher_name }}</p>
+  
+          <h3>Enrolled Students</h3>
+          <table class="students-table">
+            <thead>
+              <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Student Type</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let student of students" class="student-item">
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.student_type }}</td>
+                <td>
+                  <button class="btn btn-danger" (click)="removeStudentFromBatch(student)">Remove</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  

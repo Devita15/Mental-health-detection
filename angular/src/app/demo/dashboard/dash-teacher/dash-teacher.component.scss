@@ -1,0 +1,224 @@
+
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem; 
+    margin: 0 -0.5rem; 
+    font-family: Poppins, sans-serif !important;
+  }
+  .cardT{
+    font-family: Poppins, sans-serif !important;
+    font-weight: 500px;
+  }
+  .card {
+    font-family: Poppins, sans-serif;
+    color: white;
+    flex: 1 1 calc(25% - 1rem); 
+    box-sizing: border-box;
+    background-color: #fff; 
+    padding: 1rem;
+    height: 136px;
+    border-radius: 6px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  }
+  .c1{
+    background: linear-gradient(45deg,#4099ff,#73b4ff);
+  }
+  .c2{
+    background: linear-gradient(45deg,#2ed8b6,#59e0c5);
+  }
+  .c3{
+    background: linear-gradient(45deg,#ffb64d,#ffcb80);
+  }
+  .c4{
+    background: linear-gradient(45deg,#ff5370,#ff869a);
+  }
+  .card p {
+    font-size: 1.5rem; 
+    font-weight: bold; 
+    // margin: 0; 
+    white-space: nowrap;
+    // overflow: hidden;
+    text-overflow: ellipsis; 
+    margin: -104px 98px 88px 139px;
+    color: white;
+  }
+  .card h2 {
+    font-family: Poppins, sans-serif !important;
+    font-weight: 500;
+    font-size: 1.25rem; 
+    margin: 0.5rem 0; 
+    color: white;
+  }
+  @media (max-width: 768px) {
+    .card {
+      flex: 1 1 calc(50% - 1rem); /* 2 cards per row on medium screens */
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .card {
+      flex: 1 1 100%; /* 1 card per row on small screens */
+    }
+  }
+  .icon-circle {
+    display: flex;
+    // align-items: center;
+    // justify-content: center;
+    width: 60px; 
+    height: 60px; 
+    border-radius: 50%;
+    background-color: #f0f0f0; 
+    margin-bottom: 1rem; 
+    
+  }
+h2 {
+    font: 400 2.812rem / 3.25rem Poppins, sans-serif;
+    letter-spacing: 0rem;
+    margin: 0 0 .5em;
+    font-size: 16px !important;
+}
+img{
+    
+    margin: 3px -8px;
+}
+h4{
+  font-family: Poppins, sans-serif !important;
+}
+p{
+  font-family: Poppins, sans-serif !important;
+    font-size: 14px;
+}
+h1{
+    margin: -116px 72px .5em;
+}
+.marquee-section {
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.marquee-section {
+  position: relative;
+  height: 599px;
+  overflow: hidden;
+}
+
+.marquee-section .title {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.marquee-container {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.marquee-content {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  width: 100%;
+  animation: marquee 10s linear infinite;
+}
+
+.marquee-content span {
+  display: block;
+  margin: 10px 0;
+}
+
+.marquee-section hr {
+  border: 0;
+  height: 1px;
+  background: #ddd;
+  margin: 10px 0;
+}
+
+.marquee-section .marquee {
+  display: block;
+  height: 519px;
+  padding: 10px;
+  overflow: hidden;
+  font-size: 16px;
+  color: #141414;
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+
+@keyframes marquee {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+.marquee-container:hover .marquee-content {
+  animation-play-state: paused;
+}
+.marquee-section span {
+  display: block;
+  padding: 5px 0;
+}
+
+.marquee-section hr {
+  border: 0;
+  height: 1px;
+  background: #ccc;
+  margin: 10px 0;
+}
+@media (min-width: 768px) {
+  .col-md-10 {
+      flex: 0 0 auto;
+      width: 99.333333%;
+  }
+}
+.notification-section {
+  font-family: Poppins, sans-serif !important;
+  background-color: white;
+  border: 1px solid #da2323;
+  border-radius: 5px;
+  padding: 20px;
+  width: auto; 
+  top: 20px; 
+  right: 20px; 
+  height: 400px; 
+  overflow-y: auto; 
+  z-index: 1000; 
+}
+.notification-container {
+  display: flex;
+  flex-direction: column;
+
+  button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+}

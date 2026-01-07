@@ -1,0 +1,29 @@
+<!-- issue-book-form.component.html -->
+<form (ngSubmit)="submitForm()">
+    <div>
+      <label for="bookName">Book Name:</label>
+      <mat-form-field>
+        <mat-select id="bookName" [(ngModel)]="selectedBook" name="bookName">
+          <mat-option *ngFor="let book of books" [value]="book">{{ book.title}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  
+    <div>
+      <label for="studentName">Student Name:</label>
+      <input id="studentName" [(ngModel)]="studentName" name="studentName" required>
+    </div>
+  
+    <div>
+      <label for="issuer">Issuer:</label>
+      <input id="issuer" [(ngModel)]="issuer" name="issuer" required>
+    </div>
+  
+    <div>
+      <label for="issueDate">Date of Issue:</label>
+      <input id="issueDate" [(ngModel)]="issueDate" name="issueDate" type="date" required>
+    </div>
+  
+    <button type="submit">Submit</button>
+  </form>
+  

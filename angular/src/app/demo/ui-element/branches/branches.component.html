@@ -1,0 +1,238 @@
+<div class="page-header">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12">
+          <form *ngIf="!successMessage" #signUpForm="ngForm" (ngSubmit)="onSubmit()"> <div class="d-flex align-items-center border-bottom pb-2 mb-3 panel-heading">
+            <header class="panel-heading me-3" (click)="BranchList()" style="cursor: pointer;">
+              <h4 class="panel-title"><i class="fas fa-list-ul"></i> Branch List</h4>
+            </header>
+            <header class=" active panel-heading me-3" (click)="AddBranch()" style="cursor: pointer;">
+              <h4 class="panel-title"><i class="far fa-edit"></i> Create Branch</h4>
+            </header>
+           
+            </div>
+  
+            <!-- First Row: Branch Name, Mobile Number -->
+            <div class="row">
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="branch_name">Branch Name:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text" id="basic-addon2">
+                      <i class="feather icon-user"></i>
+                    </span>
+                    <input 
+                      id="branch_name" 
+                      class="form-control" 
+                      type="text" 
+                      [(ngModel)]="branch_name" 
+                      name="branch_name" 
+                      placeholder="Branch Name" 
+                      required 
+                      #branchNameField="ngModel"
+                    >
+                  </div>
+                  <div *ngIf="branchNameField.invalid && (branchNameField.dirty || branchNameField.touched)" class="text-danger">
+                    <small *ngIf="branchNameField.errors?.['required']">Branch name is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="contact_number">Mobile No:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text" id="basic-addon5">
+                      <i class="feather icon-phone"></i>
+                    </span>
+                    <input 
+                      id="contact_number" 
+                      class="form-control" 
+                      type="tel" 
+                      [(ngModel)]="contact_number" 
+                      name="contact_number" 
+                      placeholder="Mobile Number" 
+                      required 
+                      #moNoField="ngModel"
+                    >
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="address">Address:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text" id="basic-addon3">
+                      <i class="feather icon-map"></i>
+                    </span>
+                    <input 
+                      id="address" 
+                      class="form-control" 
+                      type="text" 
+                      [(ngModel)]="address" 
+                      name="address" 
+                      placeholder="Address" 
+                      required 
+                      #addressField="ngModel"
+                    >
+                  </div>
+                  <div *ngIf="addressField.invalid && (addressField.dirty || addressField.touched)" class="text-danger">
+                    <small *ngIf="addressField.errors?.['required']">Address is required</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <!-- Second Row: City, State, Pincode -->
+            <div class="row">
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="city">City:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text">
+                      <i class="feather icon-user"></i>
+                    </span>
+                    <input 
+                      id="city" 
+                      class="form-control" 
+                      type="text" 
+                      [(ngModel)]="city" 
+                      name="city" 
+                      placeholder="City" 
+                      required 
+                      #cityField="ngModel"
+                    >
+                  </div>
+                  <div *ngIf="cityField.invalid && (cityField.dirty || cityField.touched)" class="text-danger">
+                    <small *ngIf="cityField.errors?.['required']">City is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="state">State:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text" id="basic-addon4">
+                      <i class="feather icon-home"></i>
+                    </span>
+                    <input 
+                      id="state" 
+                      class="form-control" 
+                      type="text" 
+                      [(ngModel)]="state" 
+                      name="state" 
+                      placeholder="State" 
+                      required 
+                      #stateField="ngModel"
+                    >
+                  </div>
+                  <div *ngIf="stateField.invalid && (stateField.dirty || stateField.touched)" class="text-danger">
+                    <small *ngIf="stateField.errors?.['required']">State is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="pincode">Pincode:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text" id="basic-addon6">
+                      <i class="feather icon-pin"></i>
+                    </span>
+                    <input 
+                      id="pincode" 
+                      class="form-control" 
+                      type="text" 
+                      [(ngModel)]="pincode" 
+                      name="pincode" 
+                      placeholder="Pincode" 
+                      required 
+                      #pincodeField="ngModel"
+                    >
+                  </div>
+                  <div *ngIf="pincodeField.invalid && (pincodeField.dirty || pincodeField.touched)" class="text-danger">
+                    <small *ngIf="pincodeField.errors?.['required']">Pincode is required</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <!-- Third Row: Email, Manager Name, Opening Date -->
+            <div class="row">
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="email">Email:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text" id="basic-addon7">
+                      <i class="feather icon-mail"></i>
+                    </span>
+                    <input 
+                      id="email" 
+                      class="form-control" 
+                      type="email" 
+                      [(ngModel)]="email" 
+                      name="email" 
+                      placeholder="Email" 
+                      required 
+                      #emailField="ngModel"
+                    >
+                  </div>
+                  <div *ngIf="emailField.invalid && (emailField.dirty || emailField.touched)" class="text-danger">
+                    <small *ngIf="emailField.errors?.['required']">Email is required</small>
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="manager_name">Manager Name:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text">
+                      <i class="feather icon-user"></i>
+                    </span>
+                    <input 
+                      id="manager_name" 
+                      class="form-control" 
+                      type="text" 
+                      [(ngModel)]="manager_name" 
+                      name="manager_name" 
+                      placeholder="Manager Name" 
+                    >
+                  </div>
+                </div>
+              </div>
+  
+              <div class="col-md-4 mb-sm">
+                <div class="form-group">
+                  <label for="opening_date">Opening Date:</label>
+                  <div class="input-group mb-4">
+                    <span class="input-group-text">
+                      <i class="feather icon-calendar"></i>
+                    </span>
+                    <input 
+                      id="opening_date" 
+                      class="form-control" 
+                      type="date" 
+                      [(ngModel)]="opening_date" 
+                      name="opening_date" 
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+  
+            <!-- Submit Button -->
+            <button type="submit" data-loading-text="<i class='fas fa-spinner fa-spin'></i> Processing" class="btn btn-default btn-block">
+              <i class="fas fa-plus-circle"></i> Create Branch
+            </button>
+          </form>
+  
+          <!-- Success Message -->
+          <div *ngIf="successMessage" class="alert alert-success" role="alert">
+            {{ successMessage }}
+          </div>
+        </div>
+     
+  

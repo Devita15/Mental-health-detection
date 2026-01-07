@@ -1,0 +1,100 @@
+<div class="page-header">
+    <div *ngIf="!isLoading">
+      <div *ngIf="isError">
+        <p>Error loading data.</p>
+      </div>
+      <div *ngIf="!isError">
+        <div class="receipt-container" [ngClass]="">
+          <div class="card-header" style="padding: 15px 15px;">
+            <h1 style="margin-top: -17px;">Fee Receipt</h1>
+            <div class="text-end" style="float: right;">
+              <p style="margin-top: -30px; margin-right:65px"><strong>Invoice ID:</strong> {{ student.payments.length ? student.payments[0].invoice_id : 'N/A' }}</p>
+              <p style="margin-top: -30px;"><span class="badge bg-success"><i class="bi bi-check-circle-fill"></i> Paid</span></p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-5">
+                <p style="margin-top: 3px;"><strong>From:</strong></p>
+                <p><strong>Institute Name:</strong> Profound Edutech</p>
+                <p><strong>Email:</strong> xyz123&#64;gmail.com</p>
+                <p><strong>Address:</strong> 3184 Spruce Drive Pittsburgh, PA 15201</p>
+                <p><strong>Contact No:</strong> 012-345-6789</p>
+              </div>
+              <div class="col-md-1">
+                <!-- This empty column adds space between the "From" and "To" sections -->
+              </div>
+              <div class="col-md-6  justify-content-between">
+                <p style="margin-top: 3px;"><strong>To:</strong></p>
+                <p><strong>Student Name:</strong> {{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</p>
+                <p><strong>Registration Number:</strong> {{ student.registration_no }}</p>
+                <p><strong>Email:</strong> {{ student.payments.length ? student.payments[0].email_id : 'N/A' }}</p>
+                <p><strong>Course ID:</strong> {{ student.course_id }}</p>
+                <p><strong>Course:</strong> {{ student.payments.length ? student.payments[0].course_name : 'N/A' }}</p>
+                <p><strong>Contact No:</strong> {{ student.payments.length ? student.payments[0].mobile_no : 'N/A' }}</p>
+              </div>
+            </div>
+    
+            <table id="receipt-table" class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>Installment ID</th>
+                  <th>Invoice ID</th>
+                  <th>Payment Date</th>
+                  <th>Description</th>
+                  <th>Payment Method</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let payment of student.payments">
+                  <td>{{ payment.payment_id }}</td>
+                  <td>{{ payment.invoice_id }}</td>
+                  <td>{{ payment.payment_date }}</td>
+                  <td>{{ payment.description }}</td>
+                  <td>{{ payment.payment_method }}</td>
+                  <td>{{ payment.amount }}</td>
+                </tr>
+              </tbody>
+              <tfoot>
+              <tr>
+                  <td colspan="5" class="text-end"><strong>Total Paid Fee:</strong></td>
+                  <td>{{ totalPaidFee }}</td>
+                </tr>
+                <tr>
+                  <td colspan="5" class="text-end"><strong>Remaining Fee:</strong></td>
+                  <td>{{ remainingFee }}</td>
+                </tr>
+              </tfoot>
+            </table>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <button class="btn btn-primary" (click)="printReceipt()">
+                  <i class="bi bi-printer"></i>
+                </button>
+                <button class="btn btn-secondary" (click)="downloadPDF()">
+                  <i class="bi bi-file-earmark-pdf"></i>
+                </button>
+              </div>
+              <div class="col-md-6 text-end">
+                <p class="text-end" style="margin-top: 40px; margin-left:100px">Authorized Signature</p>
+              </div>
+            </div>
+        </div>
+    
+        <button class="btn btn-primary btn-print hide-for-pdf" (click)="printReceipt()">
+          <i class="bi bi-printer"></i>
+        </button>
+        <button class="btn btn-secondary btn-print hide-for-pdf" (click)="downloadPDF()">
+          <i class="bi bi-file-earmark-pdf"></i>
+        </button>
+        
+        
+      </div>
+     
+      
+    </div>
+  </div>
+  
+  
+  

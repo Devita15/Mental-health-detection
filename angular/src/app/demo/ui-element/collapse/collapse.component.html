@@ -1,0 +1,193 @@
+<div class="page-header">
+  <div class="materialTableHeader" style="margin-top: 10px">
+    <div class="left">
+      <ul class="header-buttons-left ms-0">
+        <li class="tbl-title">
+        </li>
+        <li class="tbl-search-box">
+          <label for="search-input">
+            <i class="material-icons search-icon">search</i>
+          </label>
+          <input
+            type="text"
+            class="browser-default search-field"
+            placeholder="Search"
+            aria-label="Search box"
+            (input)="filterStudents($event)"
+          />
+        </li>
+        <li class="tbl-course-filter">
+          <select (change)="filterByCourse($event)">
+            <option value="">All Courses</option>
+            <option *ngFor="let course of courses" [value]="course">{{ course }}</option>
+          </select>
+        </li>
+      </ul>
+    </div>
+    <div class="right">
+      <ul class="tbl-export-btn">
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>view_column</mat-icon></button
+          >
+        </li>
+
+        <div
+          class="dropdown"
+          *ngIf="showColumnMenu"
+          [style.position]="'absolute'"
+          [style.top]="'40%'"
+          [style.left]="'10%'"
+          [style.zIndex]="1"
+        >
+          <ul class="dropdown">
+            <li *ngFor="let column of columns">
+              <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+              {{ column.name }}
+            </li>
+          </ul>
+        </div>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy" style="
+          height: 36px;
+          width: 37px;
+      ">
+   <span class="mdc-fab__ripple"></span>
+       <i class="fas fa-copy"></i>
+          </button>
+        </li>
+
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon class="bi bi-print">print</mat-icon>
+          </button>
+        </li>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab bi bi-download" (click)="DownLoadPDF()" title="PDF">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon class="bi bi-download">download</mat-icon>
+          </button>
+        </li>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddRegistration()" title="ADD">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>add</mat-icon>
+          </button>
+        </li>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>refresh</mat-icon>
+          </button>
+        </li>
+        <li>
+          <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+            <img
+              src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+              alt="Export to XLSX"
+            />
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="page-header">
+  <div style="overflow-x: auto">
+    <table class="table" id="httptrace-table">
+      <thead>
+        <tr style="background-color: #006cb5;">
+        
+          <th *ngIf="isColumnVisible('batch_code')" (click)="sort('batch_code')"
+            >Batch
+            <i
+              class="bi"
+              [class.bi-arrow-up]="reverse && key === 'batch_code'"
+              [class.bi-arrow-down]="!reverse && key === 'batch_code'"
+            ></i>
+          </th>
+
+          <th *ngIf="isColumnVisible('first_name middle_name last_name')" (click)="sort('first_name middle_name last_name')"
+            >Name
+            <i
+              class="bi"
+              [class.bi-arrow-up]="reverse && key === 'first_name middle_name last_name'"
+              [class.bi-arrow-down]="!reverse && key === 'first_name middle_name last_name'"
+            ></i>
+          </th>
+          <th *ngIf="isColumnVisible('email_id')" (click)="sort('email_id')"
+            >Email
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'email_id'" [class.bi-arrow-down]="!reverse && key === 'email_id'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('gender')" (click)="sort('gender')"
+            >Gender
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'gender'" [class.bi-arrow-down]="!reverse && key === 'gender'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('mobile_no')" (click)="sort('mobile_no')"
+            >Mobile
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'mobile_no'" [class.bi-arrow-down]="!reverse && key === 'mobile_no'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('date')" (click)="sort('date')"
+            >Admission Date
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'date'" [class.bi-arrow-down]="!reverse && key === 'date'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('course_name')" (click)="sort('course_name')"
+            >Course
+            <i
+              class="bi"
+              [class.bi-arrow-up]="reverse && key === 'course_name'"
+              [class.bi-arrow-down]="!reverse && key === 'course_name'"
+            ></i>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredStudents">
+          <td *ngIf="isColumnVisible('batch_code')">{{ student.batch_code }}</td>
+          <td *ngIf="isColumnVisible('first_name middle_name last_name')"
+            >{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</td
+          >
+          <td *ngIf="isColumnVisible('email_id')">{{ student.email_id }}</td>
+          <td *ngIf="isColumnVisible('gender')">
+            <span class="badge" [ngClass]="getGenderBadgeClass(student.gender)">
+              {{ student.gender }}
+            </span>
+          </td>
+
+          <td *ngIf="isColumnVisible('mobile_no')">{{ student.mobile_no }}</td>
+          <td *ngIf="isColumnVisible('date')">{{ student.date | date: 'dd/MM/yyyy' }}</td>
+          <!-- <td *ngIf="isColumnVisible('course_name')" class="course-column" (click)="showFullCoursename(student)"> -->
+            <td *ngIf="isColumnVisible('course_name')" class="course-column" (click)="showFullCoursename(student)">
+              <div *ngIf="showFullCourseNameIndex === student">
+                {{ student.course_name }}
+              </div>
+              <div *ngIf="showFullCourseNameIndex !== student">
+                {{ student.course_name | slice: 0 : 20 }}
+              </div>
+            </td>
+          <td>
+            <div class="dropdown">
+              <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+
+              <div class="dropdown-content">
+                <button class="btn btn-sm" [routerLink]="['/student-regi', student.registration_no]">
+                  <i class="fas fa-eye view"> View</i>
+                </button>
+                <button class="btn btn-sm" [routerLink]="['/student/registration/', student.registration_no]">
+                  <i class="fas fa-edit edit"> Edit</i>
+                </button>
+                <button class="btn btn-sm" (click)="deleteStudent(student)">
+                  <i class="fas fa-trash-alt delete"> Delete</i>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator
+></div>

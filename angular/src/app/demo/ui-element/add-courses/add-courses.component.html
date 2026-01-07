@@ -1,0 +1,33 @@
+<div class="page-header">
+    <div class="title">Add/Update Courses <button class="close" (click)="close()"></button></div>
+    <form [formGroup]="studentForm" (ngSubmit)="save()">
+      <h2></h2>
+      <hr>
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Course Name</span>
+          
+          <input type="text" placeholder="Enter Course Name" formControlName="course_name" required />
+          <div *ngIf="studentForm.get('course_name')?.invalid && studentForm.get('course_name')?.touched">
+            <span class="error">Course name is required.</span>
+          </div>
+          
+          <span class="details">Fees</span>
+            <input type="text" placeholder="Enter Course Fee" formControlName="course_fee" required />
+            <div *ngIf="studentForm.get('course_fee')?.invalid && studentForm.get('course_fee')?.touched">
+              <span class="error">Course fee is required</span>
+            </div>
+            <span class="details">Course Duration</span>
+          
+            <input type="text" placeholder="Enter Course Duration" formControlName="course_duration" required />
+            <div *ngIf="studentForm.get('course_duration')?.invalid && studentForm.get('course_duration')?.touched">
+              <span class="error">Course Duration is required.</span>
+            </div>
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+</div>

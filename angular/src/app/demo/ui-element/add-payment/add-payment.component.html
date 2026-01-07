@@ -1,0 +1,149 @@
+<div class="page-header">
+    <div class="title">Add/Update Student Payment <button class="close" (click)="close()"></button></div>
+    
+    <!-- Payment Form -->
+    <form [formGroup]="paymentForm" (ngSubmit)="save()">
+      
+      <!-- Payment Information -->
+      <h2>Payment Information</h2>
+      
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Received by</span>
+          <input type="text" placeholder="Enter Your Name" formControlName="received_by" required />
+          <div *ngIf="paymentForm.get('received_by')?.invalid && paymentForm.get('received_by')?.touched">
+            <span class="error">Received by name is required.</span>
+          </div>
+        </div>
+        <div class="input-box">
+          <span class="details">Student Name</span>
+          <select formControlName="student_name" (change)="onStudentNameChange($event)" required>
+            <option value="" disabled selected>Select Student Name</option>
+            <option *ngFor="let student of registrationNumbers" [value]="student.registration_no">
+              {{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}
+            </option>
+          </select>
+          <div *ngIf="paymentForm.get('student_name')?.invalid && paymentForm.get('student_name')?.touched">
+            <span class="error">Student name is required.</span>
+          </div>
+        </div>
+  
+        <!-- Visible fields for registration_no and fee_id -->
+        <div class="input-box">
+          <span class="details">Registration Number</span>
+          <input type="text" formControlName="registration_no" readonly />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Fee ID</span>
+          <input type="text" formControlName="fee_id" readonly />
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Payment Date</span>
+          <input type="date" formControlName="payment_date" required />
+          <div *ngIf="paymentForm.get('payment_date')?.invalid && paymentForm.get('payment_date')?.touched">
+            <span class="error">Payment date is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Amount</span>
+          <input type="number" placeholder="Enter payment amount" formControlName="amount" required />
+          <div *ngIf="paymentForm.get('amount')?.invalid && paymentForm.get('amount')?.touched">
+            <span class="error">Payment amount is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Description</span>
+          <input type="text" placeholder="Enter payment description" formControlName="description" required />
+          <div *ngIf="paymentForm.get('description')?.invalid && paymentForm.get('description')?.touched">
+            <span class="error">Payment description is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Payment Status</span>
+          <select formControlName="status" required>
+            <option value="" disabled selected>Select payment status</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+          <div *ngIf="paymentForm.get('status')?.invalid && paymentForm.get('status')?.touched">
+            <span class="error">Payment status is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Payment Method</span>
+          <select formControlName="payment_method" required>
+            <option value="">Select Payment Method</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="PayPal">PayPal</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash">Cash</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+          <div *ngIf="paymentForm.get('payment_method')?.invalid && paymentForm.get('payment_method')?.touched">
+            <span class="error">Payment method is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Transaction ID</span>
+          <input type="text" placeholder="Enter transaction ID" formControlName="transaction_id" required />
+          <div *ngIf="paymentForm.get('transaction_id')?.invalid && paymentForm.get('transaction_id')?.touched">
+            <span class="error">Transaction ID is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Invoice ID</span>
+          <input type="text" placeholder="Enter invoice ID" formControlName="invoice_id" required readonly />
+          <div *ngIf="paymentForm.get('invoice_id')?.invalid && paymentForm.get('invoice_id')?.touched">
+            <span class="error">Invoice ID is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Gateway Response</span>
+          <input type="text" placeholder="Enter gateway response" formControlName="gateway_response" required />
+          <div *ngIf="paymentForm.get('gateway_response')?.invalid && paymentForm.get('gateway_response')?.touched">
+            <span class="error">Gateway response is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Due Date</span>
+          <input type="date" placeholder="Enter due date" formControlName="due_date" required />
+          <div *ngIf="paymentForm.get('due_date')?.invalid && paymentForm.get('due_date')?.touched">
+            <span class="error">Due date is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Payment Category</span>
+          <select formControlName="payment_category" required>
+            <option value="" disabled selected>Select payment category</option>
+            <option value="Tuition Fee">Tuition Fee</option>
+            <option value="Registration Fee">Registration Fee</option>
+            <option value="Library Fee">Library Fee</option>
+          </select>
+          <div *ngIf="paymentForm.get('payment_category')?.invalid && paymentForm.get('payment_category')?.touched">
+            <span class="error">Payment category is required.</span>
+          </div>
+        </div>
+  
+      </div>
+  
+      <!-- Submit and Cancel Buttons -->
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

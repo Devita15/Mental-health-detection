@@ -1,0 +1,39 @@
+<div class="page-header">
+    <div class="title">
+      Issue Book
+      <button class="close" (click)="close()"></button>
+    </div>
+    <form [formGroup]="studentForm" (ngSubmit)="save()">
+      <h2>Book</h2>
+      <hr>
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Student Name</span>
+          <input type="text" placeholder="Enter student name" formControlName="student_name" required (input)="onStudentNameInput($event)" />
+          <ul *ngIf="filteredStudents.length">
+            <li *ngFor="let student of filteredStudents" (click)="selectStudent(student)">
+              ({{ student.registration_no }}) {{ student.first_name }} {{ student.middle_name || '' }} {{ student.last_name }}
+            </li>
+          </ul>
+        </div>
+        <div class="input-box">
+          <span class="details">Book ID</span>
+          <input type="text" formControlName="book_id" placeholder="Book ID" required />
+        </div>
+        
+        <div class="input-box">
+          <span class="details">Issued By</span>
+          <input type="text" formControlName="issue_by" placeholder="Enter your name" required />
+        </div>
+        <div class="input-box">
+          <span class="details">Date of Issue</span>
+          <input type="date" formControlName="date_of_issue" required />
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

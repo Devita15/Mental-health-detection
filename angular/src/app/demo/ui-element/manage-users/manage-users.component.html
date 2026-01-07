@@ -1,0 +1,65 @@
+
+    
+  <div class="page-header">
+    <div class="d-flex align-items-center border-bottom pb-2 mb-3">
+      <header class="active panel-heading me-3" style="cursor: pointer;">
+        <h4 class="panel-title"><i class="fas fa-list-ul"></i> User List</h4>
+      </header>
+      <header class="panel-heading me-3" (click)="AddUser()" style="cursor: pointer;">
+        <h4 class="panel-title"><i class="far fa-edit"></i> Add New</h4>
+      </header>
+      <header class="panel-heading"  style="cursor: pointer;">
+        <h4 class="panel-title"><i class="fas fa-unlock-alt"></i> Specify Role Access</h4>
+      </header> 
+    </div>
+    <div style="overflow-x: auto">
+      <table class="table" id="httptrace-table">
+        <thead>
+          <tr >
+            <th *ngIf="isColumnVisible('name')" (click)="sort('name')">
+                Name
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'name'" [class.bi-arrow-down]="!reverse && key === 'name'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('mo_no')" (click)="sort('mo_no')">
+                Contact 
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'mo_no'" [class.bi-arrow-down]="!reverse && key === 'mo_no'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('email')" (click)="sort('email')">
+                Email
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'email'" [class.bi-arrow-down]="!reverse && key === 'email'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('branch')" (click)="sort('branch')">
+                Branch
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'branch'" [class.bi-arrow-down]="!reverse && key === 'branch'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('role_name')" (click)="sort('role_name')">
+                Role
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'role_name'" [class.bi-arrow-down]="!reverse && key === 'role_name'"></i>
+            </th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let book of filteredStudents">
+              <td *ngIf="isColumnVisible('name')">{{ book.name }}</td>
+              <td *ngIf="isColumnVisible('mo_no')">{{ book.mo_no }}</td>
+              <td *ngIf="isColumnVisible('email')">{{ book.email }}</td>
+              <td *ngIf="isColumnVisible('branch')">{{ book.branch }}</td>
+              <td *ngIf="isColumnVisible('role_name')">{{ book.role_name }}</td>
+              <td>
+                <div class="dropdown">
+                  <button class="custom-btn btn-8">Action<span class="caret"></span> </button>
+                  <div class="dropdown-content">
+                    <button (click)="deleteUser(book.mo_no)">
+                      <i class="fas fa-trash-alt delete"> Delete</i>
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          
+      </table>
+    </div>
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+  </div>

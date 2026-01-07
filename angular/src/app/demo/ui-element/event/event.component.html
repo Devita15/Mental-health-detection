@@ -1,0 +1,104 @@
+<div class="page-header">
+    <div class="title">Add/Update Events<button class="close" (click)="close()"></button></div>
+  <form *ngIf="showForm" [formGroup]="eventForm" (ngSubmit)="onSubmit()">
+    <!-- Event Information -->
+    <h2><fa-icon [icon]="['fas', 'calendar-alt']"></fa-icon>Event Information</h2>
+    <hr>
+    <div class="user-details">
+      <div class="input-box">
+        <span class="details">Branch</span>
+        <input matInput formControlName="branch">
+      </div>
+      <div class="input-box">
+        <span class="details">Title</span>
+        <input matInput formControlName="title">
+      </div>
+      <div class="input-box">
+        <span class="details">Type</span>
+        <input matInput formControlName="type">
+      </div>
+      <div class="input-box">
+        <span class="details">Created By</span>
+        <input matInput formControlName="created_by">
+      </div>
+      <div class="input-box">
+        <span class="details">Start Date</span>
+        <input type="date" formControlName="date_start">
+        <mat-datepicker #picker1></mat-datepicker>
+      </div>
+      <div class="input-box">
+        <span class="details">End Date</span>
+        <input type="date" formControlName="date_end">
+        <mat-datepicker #picker2></mat-datepicker>
+      </div>
+      <div class="input-box">
+        <span class="details">Description</span>
+        <textarea matInput formControlName="description"></textarea>
+      </div>
+      <div class="input-box">
+        <span class="details">Upload File</span>
+        <input type="file" (change)="onFileChange($event)">
+      </div>
+    </div>
+  
+    <!-- Submit and Cancel Buttons -->
+    <div class="button-row">
+      <button mat-raised-button color="primary" class="simple-button primary-button" type="submit">Save</button>
+      <button mat-raised-button color="warn" class="simple-button secondary-button" type="button" (click)="close()">Cancel</button>
+      <!-- <button mat-raised-button color="warn" class="simple-button secondary-button" type="button" (click)="deleteEvent(currentEventId)">Delete</button> -->
+    </div>
+  </form>
+  <div class="">
+    <div *ngIf="showDetailView" class="event-details-container">
+      <!-- <h2>Event Details</h2> -->
+       
+      <div class="title">Event Details</div>
+        <!-- <button class="close" (click)="close()"></button></div> -->
+      <div class="event-details">
+        <div class="event-image">
+          <img *ngIf="currentEventDetails.image_path" [src]="'http://localhost:8099' + currentEventDetails?.image_path" alt="Event Image">
+        </div>
+        
+       <div class="page-header"><div class="personal-info">
+        <div class="info">
+          <span class="label">Branch:</span>
+          <span class="value">{{  currentEventDetails?.branch  }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Title:</span>
+          <span class="value">{{ currentEventDetails?.title }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Type:</span>
+          <span class="value">{{ currentEventDetails?.type }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Date Start:</span>
+          <span class="value">{{ currentEventDetails?.date_start }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Date End:</span>
+          <span class="value">{{ currentEventDetails?.date_end }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Description:</span>
+          <span class="value">{{ currentEventDetails?.description }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Created By:</span>
+          <span class="value"> {{ currentEventDetails?.created_by }}</span>
+        </div>
+      <button mat-raised-button color="primary" class="simple-button primary-button" (click)="editEvent()">Edit</button>
+      <button mat-raised-button color="warn" class="simple-button danger-button" (click)="deleteEvent(currentEventDetails?.event_id)">Delete</button>
+    </div></div>
+     
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  <div *ngIf="!showForm && !showDetailView">
+    <full-calendar class="custom-calendar" [options]="calendarOptions"></full-calendar>
+  </div>
+  </div>

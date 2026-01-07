@@ -1,0 +1,29 @@
+<div class="page-header">
+    <div class="title">Batch Completion<button class="close" (click)="close()"></button></div>
+    <form [formGroup]="batchForm" (ngSubmit)="save()">
+        <h2><fa-icon [icon]="['fas', 'user']"></fa-icon></h2>
+      <hr>
+      <div class="user-details">
+        <div class="input-box">
+            <span class="details">Batch Completion Date</span>
+            <input type="date" formControlName="batch_completion_date" required />
+            <div *ngIf="batchForm.get('batch_completion_date')?.invalid && batchForm.get('batch_completion_date')?.touched">
+              <span class="error">Date is required.</span>
+            </div>
+          </div>
+        <div class="input-box">
+          <span class="details">Updated By</span>
+          
+          <input type="text" placeholder="Enter your updated_by" formControlName="updated_by" required />
+          <div *ngIf="batchForm.get('updated_by')?.invalid && batchForm.get('updated_by')?.touched">
+            <span class="error">Full name is required.</span>
+          </div>
+        </div>
+  </div>
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

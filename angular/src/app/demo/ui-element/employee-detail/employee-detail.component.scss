@@ -1,0 +1,185 @@
+.page-header {
+    // background-color: #f1f1f1;
+    font-family: "Poppins", sans-serif;
+   
+    
+  }
+  .pcoded-content {
+    padding: 17px 100px 100px 100px;
+  }
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  @media(min-width: 768px) {
+    .profile-section {
+      flex-direction: row;
+    }
+  }
+  
+  .profile-left {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  @media(min-width: 768px) {
+    .profile-left {
+      border-right: 1px solid #eee;
+      border-bottom: none;
+    }
+  }
+  
+  .profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+  }
+  
+  @media(min-width: 768px) {
+    .profile-img {
+      width: 150px;
+      height: 150px;
+    }
+  }
+  
+  .profile-name {
+    font-size: 1.5em;
+    margin: 10px 0;
+  }
+  
+  @media(min-width: 768px) {
+    .profile-name {
+      font-size: 1.8em;
+    }
+  }
+  
+  .profile-role,
+  .profile-location {
+    color: #888;
+  }
+  
+  .profile-buttons {
+    margin: 20px 0;
+  }
+  
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+  }
+  
+  .follow-btn {
+    background-color: #4099ff;
+    color: #fff;
+  }
+  
+  .message-btn {
+    background-color: #fff;
+    color: #4099ff;
+    border: 1px solid #4099ff;
+  }
+  
+  .profile-social a {
+    display: inline-block;
+    margin: 5px 0;
+    color: #4099ff;
+    text-decoration: none;
+  }
+  
+  .profile-right {
+    flex: 1;
+    padding: 20px;
+  }
+  
+  h3 {
+    font-size: 1.2em;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+  
+  @media(min-width: 768px) {
+    h3 {
+      font-size: 1.5em;
+    }
+  }
+  
+  .info {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+  }
+  
+  @media(min-width: 768px) {
+    .info {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+  
+  .label {
+    font-weight: bold;
+    color: #555;
+    flex: 1;
+  }
+  
+  .value {
+    color: #888;
+    flex: 2;
+    text-align: right;
+  }
+  
+  .close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 32px;
+    height: 32px;
+    opacity: 0.8;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  @media(min-width: 768px) {
+    .close {
+      right: 50px;
+      top: 32px;
+    }
+  }
+  
+  .close:hover {
+    opacity: 1;
+  }
+  
+  .close:before,
+  .close:after {
+    position: absolute;
+    left: 15px;
+    content: ' ';
+    height: 33px;
+    width: 2px;
+    background-color: #333;
+  }
+  
+  .close:before {
+    transform: rotate(45deg);
+  }
+  .profile-img[_ngcontent-ng-c3831045204] {
+    width: 200px;
+    height: 200px;
+  }
+
+  .close:after {
+    transform: rotate(-45deg);
+  }
+  

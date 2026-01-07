@@ -1,0 +1,91 @@
+<div class="page-header">
+  <div class="title">
+    Add/Update Expense
+    <button class="close" (click)="close()"></button>
+  </div>
+
+  <form [formGroup]="expenseForm" (ngSubmit)="save()">
+    <!-- Expense Information -->
+    <h2>Expense Information</h2>
+    <div class="user-details">
+
+      <!-- Expense Date -->
+      <div class="input-box">
+        <span class="details">Expense Date *</span>
+        <input type="date" formControlName="expense_date" required />
+        <div *ngIf="expenseForm.get('expense_date')?.invalid && expenseForm.get(' expense_date')?.touched">
+          <span class="error">Valid date is required.</span>
+        </div>
+      </div>
+
+      <!-- Category -->
+     <!-- Category -->
+     <div class="input-box">
+      <span class="details">Category *</span>
+      <select formControlName="category" required>
+        <option value="" disabled>Select category</option>
+        <option *ngFor="let category of categories" [value]="category.name">{{ category.name }}</option>
+      </select>
+      <div *ngIf="expenseForm.get('category')?.invalid && expenseForm.get('category')?.touched">
+        <span class="error">Category is required.</span>
+      </div>
+    </div>
+
+      <!-- Expense For -->
+      <div class="input-box">
+        <span class="details">Expense For *</span>
+        <input type="text" placeholder="Enter expense description" formControlName="expense_for" required />
+        <div *ngIf="expenseForm.get('expense_for')?.invalid && expenseForm.get('expense_for')?.touched">
+          <span class="error">This field is required.</span>
+        </div>
+      </div>
+
+      <!-- Amount -->
+      <div class="input-box">
+        <span class="details">Amount *</span>
+        <input type="text" placeholder="Enter amount" formControlName="amount" required />
+        <div *ngIf="expenseForm.get('amount')?.invalid && expenseForm.get('amount')?.touched">
+          <span class="error">Valid amount is required.</span>
+        </div>
+      </div>
+
+      <!-- Reference No. -->
+      <div class="input-box">
+        <span class="details">Reference No.</span>
+        <input type="text" placeholder="Enter reference number (optional)" formControlName="reference_no" />
+      </div>
+
+      <!-- Note -->
+      <div class="input-box">
+          <span class="details">Note</span>
+          <textarea 
+            rows="4" 
+            placeholder="Enter additional note (optional)" 
+            formControlName="note">
+          </textarea>
+        </div>
+        <div class="input-box"> <!-- Reduced width for the container -->
+          <span class="details">Created By *</span>
+          <select formControlName="created_by" required> <!-- Ensures the select fills the parent container -->
+            <option value="" disabled selected>Select creator</option>
+            <option value="admin">Admin</option>
+            <option value="operator">Operator</option>
+          </select>
+          <div *ngIf="expenseForm.get('created_by')?.invalid && expenseForm.get('created_by')?.touched">
+            <span class="error">Please select a valid creator.</span>
+          </div>
+        </div>
+        
+        
+        
+        
+
+    </div>
+
+    <!-- Submit and Cancel Buttons -->
+    <div class="button-row">
+      <button type="submit" class="simple-button primary-button">Save</button>
+      <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+    </div>
+  </form>
+</div>

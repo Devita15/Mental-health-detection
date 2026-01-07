@@ -1,0 +1,147 @@
+<div class="page-header">
+    <div class="materialTableHeader">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+          </li>
+          <!-- <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterFees()"
+            />
+          </li> -->
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon>
+            </button>
+          </li>
+          <div
+            *ngIf="showColumnMenu"
+            class="dropdown"
+            [style.position]="'absolute'"
+            [style.top]="'50%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddInquiry()" title="ADD">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>add</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </li>
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="page-header">
+    <div style="overflow-x: auto">
+  <table class="table" id="httptrace-table">
+    <thead>
+      <tr>
+        <th *ngIf="isColumnVisible('fee_id')"(click)="sort('fee_id')" style="width: 100px;">ID</th>
+        <!-- <th *ngIf="isColumnVisible('course_id')" (click)="sort('course_id')">Course_Id</th> -->
+        <th *ngIf="isColumnVisible('date')" (click)="sort('date')">Date</th>
+        <th *ngIf="isColumnVisible('total_fees')"(click)="sort('total_fees')">Total_Fees</th>
+        <th *ngIf="isColumnVisible('fees_to_pay')"(click)="sort('fees_to_pay')">Fees_to_Pay</th>
+        <th *ngIf="isColumnVisible('installment1_date installment1_status installment2_date installment2_status installment3_date installment3_status')"
+          (click)="sort('installment1_date installment1_status installment2_date installment2_status installment3_date installment3_status')">Installments_Status</th>
+        <th *ngIf="isColumnVisible('contact_no')" (click)="sort('contact_no')">Contact</th>
+        <th *ngIf="isColumnVisible('first_name middle_name last_name')"(click)="sort('first_name middle_name last_name')">Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of filteredFees">
+        <td *ngIf="isColumnVisible('fee_id')">{{ student.fee_id }}</td>
+        <!-- <td *ngIf="isColumnVisible('course_id')">{{ student.course_id }}</td> -->
+        <td *ngIf="isColumnVisible('date')">{{ student.date  | date: 'dd/MM/yyyy'}}</td>
+        <td *ngIf="isColumnVisible('total_fees')">{{ student.total_fees }}</td>
+        <td *ngIf="isColumnVisible('fees_to_pay')">{{ student.fees_to_pay }}</td>
+        <td *ngIf="isColumnVisible('installment1_date installment1_status installment2_date installment2_status installment3_date installment3_status')">
+          {{ student.installment1_date  | date: 'dd/MM/yyyy' }}<br>{{ student.installment1_status }}<br>
+          {{ student.installment2_date  | date: 'dd/MM/yyyy' }}<br>{{ student.installment2_status }}<br>
+          {{ student.installment3_date  | date: 'dd/MM/yyyy' }}<br>{{ student.installment3_status }}
+        </td>
+        <td *ngIf="isColumnVisible('contact_no')">{{ student.contact_no }}</td>
+        <td *ngIf="isColumnVisible('first_name middle_name last_name')">
+          {{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}
+        </td>
+  
+        <td>
+          <div class="dropdown">
+            <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+            <div class="dropdown-content">
+              <button class="btn btn-sm" [disabled]="isPendingInstallment(student, 1)" (click)="viewReceipt(student, 1)">
+                <i class="fas fa-eye">Fee Receipt</i>
+              </button>
+              <!-- <button class="btn btn-sm" [disabled]="isPendingInstallment(student, 2)" (click)="viewReceipt(student, 2)">
+                <i class="fas fa-eye">2nd Installment Receipt</i>
+              </button>
+              <button class="btn btn-sm" [disabled]="isPendingInstallment(student, 3)" (click)="viewReceipt(student, 3)">
+                <i class="fas fa-eye">3rd Installment Receipt</i>
+              </button> -->
+              <!-- <button class="btn btn-sm" [routerLink]="['/component/addFees', student.fee_id]">
+                <i class="fas fa-edit">Edit</i>
+              </button> -->
+            </div>
+          </div>
+          </td>
+          
+          
+     
+      </tr>
+    </tbody>
+  </table>
+  
+  <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+  </div>

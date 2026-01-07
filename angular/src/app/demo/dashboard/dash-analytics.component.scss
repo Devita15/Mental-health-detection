@@ -1,0 +1,324 @@
+// .cards-container {
+//     display: flex;
+//     flex-wrap: wrap;
+//     gap: 1rem; 
+//     margin: 0 -0.5rem; 
+//     font-family: Poppins, sans-serif !important;
+//   }
+//   .cardT{
+//     font-family: Poppins, sans-serif !important;
+//     font-weight: 500px;
+//   }
+//   #back-to-top {
+//     position: fixed;
+//     bottom: 20px;
+//     right: 20px;
+//     z-index: 99;
+//     font-size: 18px;
+//     border: none;
+//     outline: none;
+//     background-color:rgb(93, 135, 255);
+//     color: white;
+//     cursor: pointer;
+//     padding: 10px 15px;
+//     border-radius: 50%;
+//     display: none; /* Hidden by default */
+//   }
+  
+//   #back-to-top:hover {
+//     background-color: #555; /* Darker background on hover */
+//   }
+  
+//   .card {
+//     font-family: Poppins, sans-serif;
+//     color: white;
+//     flex: 1 1 calc(25% - 1rem); 
+//     box-sizing: border-box;
+//     background-color: #fff; 
+//     padding: 1rem;
+//     height: 136px;
+//     border-radius: 6px; 
+//     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+//   }
+//   .c1{
+//     // background: linear-gradient(45deg,#4099ff,#73b4ff);
+//     background-color: rgb(93, 135, 255);
+//   }
+//   .c2{
+//     background: linear-gradient(45deg,#2ed8b6,#59e0c5);
+//   }
+//   .c3{
+//     background: linear-gradient(45deg,#ffb64d,#ffcb80);
+//   }
+//   .c4{
+//     background: linear-gradient(45deg,#ff5370,#ff869a);
+//   }
+//   .card p {
+//     font-size: 1.5rem; 
+//     font-weight: bold; 
+//     // margin: 0; 
+//     white-space: nowrap;
+//     // overflow: hidden;
+//     text-overflow: ellipsis; 
+//     margin: -104px 98px 88px 139px;
+//     color: white;
+//   }
+//   .card h2 {
+//     font-family: Poppins, sans-serif !important;
+//     font-weight: 500;
+//     font-size: 1.25rem; 
+//     margin: 0.5rem 0; 
+//     color: white;
+//   }
+//   @media (max-width: 768px) {
+//     .card {
+//       flex: 1 1 calc(50% - 1rem); /* 2 cards per row on medium screens */
+//     }
+//   }
+  
+//   @media (max-width: 576px) {
+//     .card {
+//       flex: 1 1 100%; /* 1 card per row on small screens */
+//     }
+//   }
+//   .icon-circle {
+//     display: flex;
+//     // align-items: center;
+//     // justify-content: center;
+//     width: 60px; 
+//     height: 60px; 
+//     border-radius: 50%;
+//     background-color: #f0f0f0; 
+//     margin-bottom: 1rem; 
+    
+//   }
+// h2 {
+//     font: 400 2.812rem / 3.25rem Poppins, sans-serif;
+//     letter-spacing: 0rem;
+//     margin: 0 0 .5em;
+//     font-size: 16px !important;
+// }
+// img{
+//     height: 50px;
+//     margin: 3px -8px;
+// }
+// p{
+//     margin: -104px 98px 88px 95px;
+//     font-size: 20px;
+// }
+// h1{
+//     margin: -116px 72px .5em;
+// }
+// h4{
+//   margin: -76px 103px 43px 376px;
+// }
+// .marquee-section {
+//   width: 100%;
+//   max-width: 600px;
+//   margin: auto;
+//   padding: 20px;
+//   border: 1px solid #ccc;
+//   border-radius: 8px;
+//   background-color: #f9f9f9;
+//   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+// }
+// .marquee-section {
+//   position: relative;
+//   height: 599px;
+//   overflow: hidden;
+// }
+
+// .marquee-section .title {
+//   font-weight: bold;
+//   font-size: 1.2em;
+// }
+
+// .marquee-container {
+//   height: 100%;
+//   overflow: hidden;
+//   position: relative;
+// }
+
+// .marquee-content {
+//   display: flex;
+//   flex-direction: column;
+//   position: absolute;
+//   width: 100%;
+//   animation: marquee 10s linear infinite;
+// }
+
+// .marquee-content span {
+//   display: block;
+//   margin: 10px 0;
+// }
+
+// .marquee-section hr {
+//   border: 0;
+//   height: 1px;
+//   background: #ddd;
+//   margin: 10px 0;
+// }
+
+// .marquee-section .marquee {
+//   display: block;
+//   height: 519px;
+//   padding: 10px;
+//   overflow: hidden;
+//   font-size: 16px;
+//   color: #141414;
+//   background-color: #fff;
+//   border-radius: 8px;
+//   border: 1px solid #ddd;
+//   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+// }
+
+
+// @keyframes marquee {
+//   from {
+//     transform: translateY(100%);
+//   }
+//   to {
+//     transform: translateY(-100%);
+//   }
+// }
+
+// .marquee-container:hover .marquee-content {
+//   animation-play-state: paused;
+// }
+// .marquee-container:hover .marquee-content {
+//   animation-play-state: paused;
+// }
+// .marquee-section span {
+//   display: block;
+//   padding: 5px 0;
+// }
+
+// .marquee-section hr {
+//   border: 0;
+//   height: 1px;
+//   background: #ccc;
+//   margin: 10px 0;
+// }
+// @media (min-width: 768px) {
+//   .col-md-10 {
+//       flex: 0 0 auto;
+//       width: 99.333333%;
+//   }
+// }
+// .notification-section {
+//   font-family: Poppins, sans-serif !important;
+//   background-color: white;
+//   border: 1px solid #da2323;
+//   border-radius: 5px;
+//   padding: 20px;
+//   width: auto; 
+//   top: 20px; 
+//   right: 20px; 
+//   height: 400px; 
+//   overflow-y: auto; 
+//   z-index: 1000; 
+// }
+// .notification-container {
+//   display: flex;
+//   flex-direction: column;
+
+//   button {
+//     background-color: rgb(93, 135, 255);
+//     color: white;
+//     border: none;
+//     padding: 10px;
+//     margin-bottom: 10px;
+//     border-radius: 5px;
+//     cursor: pointer;
+//     transition: background-color 0.3s;
+
+//     &:hover {
+//       background-color: #0056b3;
+//     }
+
+//     &:focus {
+//       outline: none;
+//     }
+//   }
+// }
+.analytics-dashboard {
+  padding: 20px;
+}
+
+/* Flex container for the statistics cards */
+.statistics {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+/* Styling for each card */
+.stat.card {
+  background-color: #f4f4f4;
+  padding: 20px;
+  border-radius: 8px;
+  width: 30%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.stat.card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.stat.card p {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Flex container for the branch enquiry cards */
+.branch-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Styling for each branch card */
+.branch-card {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 8px;
+  width: 30%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.branch-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.branch-card p {
+  font-size: 20px;
+  font-weight: bold;
+}
+.text-primary{
+  color:rgb(37 99 235 / var(--tw-text-opacity, 1))
+
+}
+.page-header{
+  margin: -25px !important;
+  padding: 33px !important;
+}
+.bg-white {
+  border: 1px solid #e9d2d2; /* Light border to make white cards stand out */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Slight shadow for white cards */
+}
+.custom-card {
+  border-radius: 1rem !important; /* Adjust border radius for smooth, rounded corners */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth hover effect */
+}
+.custom-card:hover {
+  transform: translateY(-5px); /* Slight lift effect on hover */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Subtle shadow effect */
+}
+.p-4{
+  height: 130px;
+}

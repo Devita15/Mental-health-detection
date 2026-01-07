@@ -1,0 +1,95 @@
+<div class="header-container">
+  <!-- First div with h4 -->
+  <div class="header-left">
+  </div>
+
+  <!-- Navbar items aligned to the right -->
+  <ul class="navbar-nav ms-auto">
+    <li>
+      <div class="dropdown" ngbDropdown placement="auto" #notificationDropdown="ngbDropdown">
+        <a ngbDropdownToggle href="javascript:">
+          <i class="icon feather icon-bell" title="Notification"></i>
+          <span class="badge bg-danger"><span class="sr-only"></span></span>
+        </a>
+        <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end notification" [ngStyle]="dropdownStyle">
+          <div class="noti-head">
+            <h6 class="d-inline-block m-b-0">Notifications</h6>
+            <div class="float-end">
+              <a href="javascript:" class="m-r-10" (click)="clearAllNotifications()">clear all</a>
+            </div>
+          </div>
+        
+          <div class="noti-footer" *ngIf="notifications.length > 2">
+            <a href="javascript:" (click)="toggleShowAllNotifications(notificationDropdown)">
+              {{ showAllNotifications ? 'Show Less' : 'Show All' }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+
+    <li (click)="visibleUserList = !visibleUserList">
+      <div class="dropdown">
+        <a href="javascript:" class="displayChatbox dropdown-toggle">
+          <i class="icon feather icon-mail" title="Mail InBox"></i>
+          <span class="badge bg-success"><span class="sr-only"></span></span>
+        </a>
+      </div>
+    </li>
+    <li>
+      <div class="dropdown drp-user" ngbDropdown placement="auto">
+        <a href="javascript:" ngbDropdownToggle>
+          <img
+            *ngIf="profile_picture_url; else noImage"
+            [src]="profile_picture_url"
+            alt="Profile Picture"
+            class="img-radius wid-40"
+          />
+          <ng-template #noImage>
+            <div class="no-image-placeholder">
+              <p>No profile picture available.</p>
+            </div>
+          </ng-template>
+        </a>
+
+        <div class="dropdown-menu dropdown-menu-end profile-notification" ngbDropdownMenu>
+          <div class="pro-head">
+            <div class="profile-image">
+              <img
+                *ngIf="profile_picture_url; else noImage"
+                [src]="profile_picture_url"
+                alt="Profile Picture"
+                class="wid-40"
+              />
+              <ng-template #noImage>
+                <div class="no-image-placeholder">
+                  <p>No profile picture available.</p>
+                </div>
+              </ng-template>
+            </div>
+            <div class="profile-info">
+              <span style="font-family: auto; font-weight: 700; font-size: 21px;">{{ profileData.user.name | titlecase }}</span><br />
+              <span style="font-weight: 600;">{{ profileData.user.role_name | titlecase }}</span>
+            </div>
+            <a href="javascript:" class="dud-logout" (click)="logout()" title="Logout">
+              <i class="feather icon-log-out"></i>
+            </a>
+          </div>
+
+          <ul class="pro-body">
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item" (click)="openProfile()">
+                <i class="fas fa-user-shield"></i> Profile
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0);" class="dropdown-item" (click)="openPassword()">
+                <i class="fas fa-mars-stroke-h"></i> Reset Password
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>

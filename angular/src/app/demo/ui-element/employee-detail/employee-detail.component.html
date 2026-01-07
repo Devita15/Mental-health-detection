@@ -1,0 +1,143 @@
+<div class="pcoded-content page-header">
+    <h2 style="color: rgb(40, 164, 212);">Employee Details</h2>
+    <button class="close" (click)="close()"></button>
+    <div class="profile-section">
+      <div class="profile-left">
+       <!-- Profile Picture Container -->
+  <div class="profile-pic">
+    <!-- Display the profile picture only if the profile_picture URL is available -->
+    <img *ngIf="employee?.profile_picture" 
+         [src]="employee.profile_picture" 
+         alt="Profile Picture" 
+         class="profile-img">
+    <!-- Optional: Display a placeholder image if no profile picture is available -->
+    <img *ngIf="!employee?.profile_picture" 
+         src="assets/default-profile.png" 
+         alt="Default Profile Picture" 
+         class="profile-img">
+  </div>
+  <hr>
+  <h2 class="profile-name">{{ employee.name }}</h2>
+  <p class="profile-role">{{ employee.role }}</p>
+  <div class="profile-social">
+    <p>Phone: <span>{{ employee.mobile_no }}</span></p>
+    <p>Email: <span>{{ employee.email}}</span></p>
+  </div>
+        
+        <!-- <img *ngIf="employee.profile_picture" [src]="employee.profile_picture" alt="Profile Picture" width="150" /> -->
+        <!-- <span *ngIf="!employee.profile_picture">No picture available</span> -->
+      </div>
+      <div class="profile-right">
+        <div class="info">
+          <span class="label">ID:</span>
+          <span class="value">{{ employee?.id }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Branch:</span>
+          <span class="value">{{ employee?.branch }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Role:</span>
+          <span class="value">{{ employee?.role }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Joining Date:</span>
+          <span class="value">{{ employee?.joining_date | date }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Designation:</span>
+          <span class="value">{{ employee?.designation }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Department:</span>
+          <span class="value">{{ employee?.department }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Qualification:</span>
+          <span class="value">{{ employee?.qualification }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Total Experience:</span>
+          <span class="value">{{ employee?.total_experience }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Name:</span>
+          <span class="value">{{ employee?.name }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Gender:</span>
+          <span class="value">{{ employee?.gender }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Religion:</span>
+          <span class="value">{{ employee?.religion }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Blood Group:</span>
+          <span class="value">{{ employee?.blood_group }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Date of Birth:</span>
+          <span class="value">{{ employee?.date_of_birth | date }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Mobile No:</span>
+          <span class="value">{{ employee?.mobile_no }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Email:</span>
+          <span class="value">{{ employee?.email }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Present Address:</span>
+          <span class="value">{{ employee?.present_address }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Permanent Address:</span>
+          <span class="value">{{ employee?.permanent_address }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Facebook:</span>
+          <span class="value">{{ employee?.facebook }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Twitter:</span>
+          <span class="value">{{ employee?.twitter }}</span>
+        </div>
+        <div class="info">
+          <span class="label">LinkedIn:</span>
+          <span class="value">{{ employee?.linkedin }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Skipped Bank Details:</span>
+          <span class="value">{{ employee?.skipped_bank_details ? 'Yes' : 'No' }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Bank Name:</span>
+          <span class="value">{{ employee?.bank_name }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Holder Name:</span>
+          <span class="value">{{ employee?.holder_name }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Bank Branch:</span>
+          <span class="value">{{ employee?.bank_branch }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Bank Address:</span>
+          <span class="value">{{ employee?.bank_address }}</span>
+        </div>
+        <div class="info">
+          <span class="label">IFSC Code:</span>
+          <span class="value">{{ employee?.ifsc_code }}</span>
+        </div>
+        <div class="info">
+          <span class="label">Account No:</span>
+          <span class="value">{{ employee?.account_no }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  

@@ -1,0 +1,182 @@
+<div class="page-header">
+    <div class="materialTableHeader" style="margin-top:10px">
+        <div class="left">
+          <ul class="header-buttons-left ms-0">
+            <li class="tbl-title">
+              <h2><b>All Students Payment</b></h2>
+            </li>
+            <!-- <li class="tbl-search-box">
+              <label for="search-input">
+                <i class="material-icons search-icon">search</i>
+              </label>
+              <input
+                type="text"
+                class="browser-default search-field"
+                placeholder="Search"
+                aria-label="Search box"
+                (input)="filterPayment($event)" />
+            </li> -->
+          </ul>
+        </div>
+        <div class="right">
+          
+          <ul class="tbl-export-btn">
+            <li class="tbl-header-btn">
+              <button  class="mdc-fab mdc-fab--mini mat-mdc-mini-fab " (click)="toggleColumnMenu()" title="Manage Columns">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon>view_column</mat-icon>         </button>
+              
+            </li>
+      
+            <div
+            class="dropdown"
+            *ngIf="showColumnMenu"
+            [style.position]="'absolute'"
+            [style.top]="'50%'" 
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input
+                  type="checkbox"
+                  [checked]="column.visible"
+                  (change)="toggleColumn(column.key)"
+                />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+             <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab " (click)="CopyTable()" title="Copy">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+              </button> </li>
+            
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab " (click)="PrintPDF()" title="Print">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon class="bi bi-print">print</mat-icon>
+              </button> </li>
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab bi bi-download " (click)="DownLoadPDF()" title="PDF">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon class="bi bi-download">download</mat-icon>
+              </button> </li>
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab " (click)="AddInquiry()" title="ADD">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon>add</mat-icon>
+              </button> </li>
+            <li class="tbl-header-btn">
+              <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab " title="REFRESH">
+                <span class="mdc-fab__ripple"></span>
+                <mat-icon>refresh</mat-icon>
+              </button>
+            </li>
+            <li>
+              <button (click)="exportTableToExcel()" class="export-button" style="background-color:#dae1f3;" title="XLSX">
+                <img src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png" alt="Export to XLSX" />
+              </button>
+            </li>
+            
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="page-header">
+      <div style="overflow-x: auto">
+      <table class="table" id="httptrace-table">
+        <thead>
+          <tr>
+            <th *ngIf="isColumnVisible('payment_id')" (click)="sort('payment_id')">Payment_Id
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'payment_id'"
+                         [class.bi-arrow-down]="!reverse && key === 'payment_id'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('fee_id')" (click)="sort('fee_id')">Fee_Id
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'fee_id'"
+                         [class.bi-arrow-down]="!reverse && key === 'fee_id'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('payment_date')" (click)="sort('payment_date')">Payment_Date
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'payment_date'"
+                         [class.bi-arrow-down]="!reverse && key === 'payment_date'"></i>
+            </th>
+            
+            <th *ngIf="isColumnVisible('amount')" (click)="sort('amount')">Amount
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'amount'"
+                         [class.bi-arrow-down]="!reverse && key === 'amount'"></i>
+            </th>
+            <!-- <th *ngIf="isColumnVisible('description')" (click)="sort('description')">Description
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'description'"
+                         [class.bi-arrow-down]="!reverse && key === 'description'"></i>
+            </th> -->
+            <th *ngIf="isColumnVisible('status')" (click)="sort('status')">Status
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'status'"
+                         [class.bi-arrow-down]="!reverse && key === 'status'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('payment_method')" (click)="sort('payment_method')">Payment_Method
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'payment_method'"
+                         [class.bi-arrow-down]="!reverse && key === 'payment_method'"></i>
+            </th>
+            <!-- <th *ngIf="isColumnVisible('transaction_id')" (click)="sort('transaction_id')">Transaction_Id
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'transaction_id'"
+                         [class.bi-arrow-down]="!reverse && key === 'transaction_id'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('invoice_id')" (click)="sort('invoice_id')">Invoice_Id
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'invoice_id'"
+                         [class.bi-arrow-down]="!reverse && key === 'invoice_id'"></i>
+            </th> -->
+            <th *ngIf="isColumnVisible('received_by')" (click)="sort('received_by')">Received By
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'received_by'"
+                         [class.bi-arrow-down]="!reverse && key === 'received_by'"></i>
+            </th>
+            <!-- <th *ngIf="isColumnVisible('due_date')" (click)="sort('due_date')">Due_Date
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'due_date'"
+                         [class.bi-arrow-down]="!reverse && key === 'due_date'"></i>
+            </th> -->
+            <th *ngIf="isColumnVisible('payment_category')" (click)="sort('payment_category')">Payment_Category
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'payment_category'"
+                         [class.bi-arrow-down]="!reverse && key === 'payment_category'"></i>
+            </th>
+            <!-- <th>Actions</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let payment of filteredPayment">
+            <td *ngIf="isColumnVisible('payment_id')">{{ payment.payment_id }}</td>
+            <td *ngIf="isColumnVisible('fee_id')">{{ payment.fee_id }}</td>
+            <td *ngIf="isColumnVisible('payment_date')">{{ payment.payment_date | date: 'yyyy-MM-dd' }}</td>
+            <td *ngIf="isColumnVisible('amount')">{{ payment.amount }}</td>
+            <!-- <td *ngIf="isColumnVisible('description')">{{ payment.description }}</td> -->
+            <td *ngIf="isColumnVisible('status')">{{ payment.status }}</td>
+            <td *ngIf="isColumnVisible('payment_method')">{{ payment.payment_method }}</td>
+            <!-- <td *ngIf="isColumnVisible('transaction_id')">{{ payment.transaction_id }}</td> -->
+            <!-- <td *ngIf="isColumnVisible('invoice_id')">{{ payment.invoice_id }}</td> -->
+            <td *ngIf="isColumnVisible('received_by')">{{ payment.received_by }}</td>
+            <!-- <td *ngIf="isColumnVisible('due_date')">{{ payment.due_date }}</td> -->
+            <td *ngIf="isColumnVisible('payment_category')">{{ payment.payment_category }}</td>
+            <td>
+              <!-- <div class="dropdown">
+                <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+                <div class="dropdown-content">
+                  <button class="btn btn-sm" [routerLink]="['/payment-detail', payment.id]">
+                    <i class="fas fa-eye"> View</i>
+                  </button>
+                  <button class="btn btn-sm" [routerLink]="['/newPayment', payment.payment_id]">
+                    <i class="fas fa-edit"> Edit</i>
+                  </button>
+                  <button class="btn btn-sm" (click)="deletePayment(payment)">
+                    <i class="fas fa-trash-alt"> Delete</i>
+                  </button>
+                </div>
+              </div> -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 25, 50]" 
+        [pageSize]="10" 
+        showFirstLastButtons 
+      ></mat-paginator></div>

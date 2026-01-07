@@ -1,0 +1,36 @@
+.panel {
+    background-color: #fdfdfd;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    border-color: #f7d7d7;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    background: #f6f6f6;
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    border-bottom: 2px solid #dfdc5e;
+    padding: 10px 15px;
+}
+.label-danger-custom {
+    border: #d2322d 1px solid;
+    color: #d2322d;
+}
+.label-success-custom {
+    border: #47a447 1px solid;
+    color: #47a447;
+}
+.label{
+    font-size: 12px;
+}
+.btn-default {
+    color: #333;
+    background-color: #fff;
+    border-color: #ccc;
+}
+.row{
+    margin: 2px;
+}

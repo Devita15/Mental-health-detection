@@ -1,0 +1,46 @@
+<div class="page-header">
+    <div class="title">
+      Add/Update Categories
+      <button class="close" (click)="close()"></button>
+    </div>
+  
+    <form [formGroup]="categoryForm" (ngSubmit)="save()">
+      <!-- Expense Information -->
+      <h2>Categories Information</h2>
+      <div class="user-details">
+  
+        <!-- Expense Date -->
+        <div class="input-box">
+          <span class="details">Category Name *</span>
+          <input type="text" formControlName="name" required />
+          <div *ngIf="categoryForm.get('name')?.invalid && categoryForm.get('name')?.touched">
+            <span class="error">Categories Name is required.</span>
+          </div>
+        </div>
+  
+      
+        <!-- Note -->
+        <div class="input-box">
+            <span class="details">Description</span>
+            <textarea 
+              rows="4" 
+              placeholder="Enter description note (optional)" 
+              formControlName="description">
+            </textarea>
+          </div>
+         
+          
+          
+          
+          
+  
+      </div>
+  
+      <!-- Submit and Cancel Buttons -->
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

@@ -1,0 +1,124 @@
+<div class="pcoded-content page-header">
+    <!-- Profile Section -->
+    <h2 style="color: rgb(40, 164, 212);">Student Enquiry</h2>
+    <button class="close" (click)="cancel()"></button>
+    <div class="profile-section">
+      
+      <div class="profile-left">
+        <img src="data:image/jpeg;base64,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" alt="Profile Image" class="profile-img">
+        <h2 class="profile-name">{{ studentData?.first_name }} {{ studentData?.middle_name }} {{ studentData?.last_name }}</h2>
+        <p class="profile-role">{{ studentData?.pursuing }}</p>
+        <p class="profile-location">{{ studentData?.native_city }}</p>
+        <div class="profile-buttons">
+        </div>
+        <div class="profile-social">
+          <p>Phone: <span>{{ studentData?.mobile_no }}</span></p>
+          <p>Email: <span>{{ studentData?.email_id }}</span></p>
+        </div>
+      </div>
+      
+      <div class="profile-right">
+        <div class="personal-info">
+          <h3>Personal Information</h3>
+          <div class="info">
+            <span class="label">Full Name:</span>
+            <span class="value">{{ studentData?.first_name }} {{ studentData?.middle_name }} {{ studentData?.last_name }}</span>
+          </div>
+          
+          <div class="info">
+            <span class="label">Email:</span>
+            <span class="value">{{ studentData?.email_id }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Phone:</span>
+            <span class="value">{{ studentData?.mobile_no }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Address:</span>
+            <span class="value">{{ studentData?.address_for_correspondence }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Native City:</span>
+            <span class="value">{{ studentData?.native_city }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Date of Birth:</span>
+            <span class="value">{{ studentData?.date_of_birth }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Gender:</span>
+            <span class="value">{{ studentData?.gender }}</span>
+          </div>
+        </div>
+        <div class="academic-info">
+          <h3>Academic Information</h3>
+          <div class="info">
+            <span class="label">Pursuing:</span>
+            <span class="value">{{ studentData?.pursuing }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Graduate/Job Seeker:</span>
+            <span class="value">{{ studentData?.graduate }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Branch:</span>
+            <span class="value">{{ studentData?.branch }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Passing Year:</span>
+            <span class="value">{{ studentData?.passing_year }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Diploma/Degree/PG:</span>
+            <span class="value">{{ studentData?.diploma_degree_pg }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Professional Skills:</span>
+            <span class="value">{{ studentData?.professional_skills }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Working Professional (IT/Non-IT):</span>
+            <span class="value">{{ studentData?.working_professional_it_or_non_it }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Name of College/Company:</span>
+            <span class="value">{{ studentData?.name_of_college_or_company }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Software Technologies Known:</span>
+            <span class="value">{{ studentData?.software_technologies_known }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Academic Marks:</span>
+            <span class="value">{{ studentData?.academic_marks }}</span>
+          </div>
+        </div>
+        <div class="course-info">
+          <h3>Enrolled Course</h3>
+          <div class="info">
+            <span class="label">Course Interested In:</span>
+            <span class="value">{{ studentData?.course_interested_in }}</span>
+          </div>
+        </div>
+        <div class="inquiry-info">
+          <h3>Enquiry-Related Information</h3>
+          <div class="info">
+            <span class="label">How Did You Hear About the Institute?</span>
+            <span class="value">{{ studentData?.how_did_you_hear_about_the_institute }}</span>
+          </div>
+          <div class="info">
+            <span class="label">Specific Questions/Concerns:</span>
+            <span class="value">{{ studentData?.specific_questions }}</span>
+          </div>
+        </div>
+        <div class="submission-status">
+          <h3>Submission Status</h3>
+          <div class="info">
+            <span class="label">Submission Status:</span>
+            <span class="value">Completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

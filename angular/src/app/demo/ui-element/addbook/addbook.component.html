@@ -1,0 +1,33 @@
+<div class="page-header">
+    <div class="title">
+      Add/Update Book's 
+      <button class="close" (click)="close()"></button>
+    </div>
+    <form [formGroup]="bookForm" (ngSubmit)="save()">
+    <h2>Book Information</h2>
+      <hr>
+      <div class="user-details">
+        <div class="input-box">
+            <span class="details">Title</span>
+            <input type="text" placeholder="Enter book title" formControlName="title" required />
+          </div>
+    <div class="input-box">
+          <span class="details">Purchase Date</span>
+          <input type="date"  formControlName="purchase_date" required />
+        </div>
+         <div class="input-box">
+          <span class="details">description</span>
+          <input type="text" placeholder="Enter Discription" formControlName="description" required />
+        </div>
+      <div class="input-box">
+          <span class="details">Total Stock</span>
+          <input type="text" placeholder="Enter Total Stock" formControlName="total_stock" required />
+        </div>
+      </div>
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  

@@ -1,0 +1,99 @@
+<div class="page-header">
+    <div class="materialTableHeader">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterEmailedStudents($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="sendEmailAlerts()" title="Send Alerts">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>send</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="getEmailedStudents()" title="Refresh">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </li>
+          <!-- <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="exportTableToExcel()" title="Export to Excel">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>file_download</mat-icon>
+            </button>
+          </li> -->
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div class="page-header">
+    <div style="overflow-x: auto">
+      <table class="table" id="emailed-students-table">
+        <thead>
+          <tr>
+            <th *ngIf="isColumnVisible('first_name')" (click)="sort('first_name')">First Name
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'first_name'"
+                             [class.bi-arrow-down]="!reverse && key === 'first_name'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('last_name')" (click)="sort('last_name')">Last Name
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'last_name'"
+                             [class.bi-arrow-down]="!reverse && key === 'last_name'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('email_id')" (click)="sort('email_id')">Email
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'email_id'"
+                             [class.bi-arrow-down]="!reverse && key === 'email_id'"></i>
+            </th>
+            <th *ngIf="isColumnVisible('sent_at')" (click)="sort('sent_at')">Sent At
+              <i class="bi" [class.bi-arrow-up]="reverse && key === 'sent_at'"
+                             [class.bi-arrow-down]="!reverse && key === 'sent_at'"></i>
+            </th>
+            <!-- <th>Actions</th> -->
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of emailedStudents">
+            <td *ngIf="isColumnVisible('first_name')">{{ student.first_name }}</td>
+            <td *ngIf="isColumnVisible('last_name')">{{ student.last_name }}</td>
+            <td *ngIf="isColumnVisible('email_id')">{{ student.email_id }}</td>
+            <td *ngIf="isColumnVisible('sent_at')">{{ student.sent_at | date:'short' }}</td>
+            <!-- <td>
+              <div class="dropdown">
+                <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+                <div class="dropdown-content">
+                  <button class="btn btn-sm" (click)="viewDetails(student)">
+                    <i class="fas fa-eye"> View</i>
+                  </button>
+                  <button class="btn btn-sm" (click)="deleteRecord(student)">
+                    <i class="fas fa-trash-alt"> Delete</i>
+                  </button>
+                </div>
+              </div>
+            </td> -->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25, 50]" 
+      [pageSize]="10" 
+      showFirstLastButtons 
+    ></mat-paginator>
+  </div>
+  

@@ -1,0 +1,444 @@
+<div class="profile-container" *ngIf="profileData">
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="card shadow-sm border-light">
+        <div class="card-body" style="background-color: #628e93;">
+          <div class="d-flex flex-column align-items-center text-center">
+            <div class="image-content-center user-pro mb-3">
+              <div class="preview">
+                <!-- Conditional display of profile picture -->
+                <img
+                  *ngIf="profile_picture_url; else noImage"
+                  [src]="profile_picture_url"
+                  alt="Profile Picture"
+                  class="img-fluid rounded-circle"
+                  style= "object-fit: cover;" />
+                
+                <!-- Placeholder if no profile picture -->
+                <ng-template #noImage>
+                  <div class="no-image-placeholder">
+                    <p>No profile picture available.</p>
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+            <div>
+              <!-- Display user's name, role, and other information -->
+              <h5 class="mt-2">{{ profileData.user.name }}</h5>
+              <h6 class="text-muted" style="color: white !important;">{{ userRole }}</h6>
+              <div class="branch-info" style="color: white;">
+                <span>{{ profileData.user.branch || 'N/A' }}</span>
+                <br>
+                <span>{{ profileData.user.mo_no || 'N/A' }}</span>
+                <br>
+                <span>{{ profileData.user.email || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <header class="panel-heading">
+          <h4 class="panel-title"> </h4>
+        </header>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-lg-12">
+      <div class="page-header">
+        <div class="d-flex align-items-center border-bottom pb-2 mb-3">
+          <header class="panel-heading me-3" (click)="openProfile()" style="cursor: pointer;">
+            <h4 class="panel-title"><i class="far fa-edit"></i> Profile</h4>
+          </header>
+        </div>
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-12">
+              <form (ngSubmit)="onSubmit()" #employeeForm="ngForm">
+                <div class="headers-line mt-md">
+                  <i class="feather icon-user-check"></i>Details
+                </div>
+                <div class="">
+                  <!-- Name Input -->
+                  <div class="row">
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="name">Name:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text" id="basic-addon2">
+                            <i class="feather icon-user"></i>
+                          </span>
+                          <input
+                            id="name"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]="profileData.user.name"  
+                            name="name"
+                            placeholder="Name"
+                            #nameField="ngModel"
+                            required
+                          />
+                        </div>
+                        <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched)" class="text-danger">
+                          <small *ngIf="nameField.errors?.['required']">Name is required</small>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="gender">Gender:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-user"></i>
+                          </span>
+                          <select
+                            id="gender"
+                            class="form-control"
+                            [(ngModel)]=" profileData.user.gender"
+                            name="gender"
+                            #genderField="ngModel"
+                            required
+                          >
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                          </select>
+                        </div>
+                        <div *ngIf="genderField.invalid && (genderField.dirty || genderField.touched)" class="text-danger">
+                          <small *ngIf="genderField.errors?.['required']">Gender is required</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="date_of_birth">Date of Birth:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-calendar"></i>
+                          </span>
+                          <input
+                            id="date_of_birth"
+                            class="form-control"
+                            type="date"
+                            [(ngModel)]="profileData.user.date_of_birth"
+                            name="date_of_birth"
+                            #dobField="ngModel"
+                            required
+                          />
+                        </div>
+                        <div *ngIf="dobField.invalid && (dobField.dirty || dobField.touched)" class="text-danger">
+                          <small *ngIf="dobField.errors?.['required']">Date of birth is required</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Blood Group -->
+                  <div class="row">
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="blood_group">Blood Group:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-heart"></i>
+                          </span>
+                          <input
+                            id="blood_group"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]=" profileData.user.blood_group"
+                            name="blood_group"
+                            placeholder="Blood Group"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="mo_no">Mobile No:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-phone"></i>
+                          </span>
+                          <input
+                            id="mo_no"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]=" profileData.user.mo_no"
+                            name="mo_no"
+                            placeholder="Mobile Number"
+                            disabled
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="email">Email:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-mail"></i>
+                          </span>
+                          <input
+                            id="email"
+                            class="form-control"
+                            type="email"
+                            [(ngModel)]=" profileData.user.email"
+                            name="email"
+                            placeholder="Email"
+                            disabled
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Address -->
+                  <div class="row">
+                    <div class="col-md-12 mb-sm">
+                      <div class="form-group">
+                        <label for="address">Address:</label>
+                        <textarea
+                          id="address"
+                          class="form-control"
+                          [(ngModel)]=" profileData.user.address"
+                          name="address"
+                          placeholder="Enter Address"
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Qualification -->
+                  <div class="row">
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="qualification">Qualification:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-user"></i>
+                          </span>
+                          <input
+                            id="qualification"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]=" profileData.user.qualification"
+                            name="qualification"
+                            placeholder="Qualification"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="specialization">Specialization:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-briefcase"></i>
+                          </span>
+                          <input
+                            id="specialization"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]=" profileData.user.specialization"
+                            name="specialization"
+                            placeholder="Specialization"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="years_of_experience">Years of Experience:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-clock"></i>
+                          </span>
+                          <input
+                            id="years_of_experience"
+                            class="form-control"
+                            type="number"
+                            [(ngModel)]=" profileData.user.years_of_experience"
+                            name="years_of_experience"
+                            placeholder="Years of Experience"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Consultation Fee -->
+                  <div class="row">
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="consultation_fee">Consultation Fee:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-dollar-sign"></i>
+                          </span>
+                          <input
+                            id="consultation_fee"
+                            class="form-control"
+                            type="number"
+                            [(ngModel)]=" profileData.user.consultation_fee"
+                            name="consultation_fee"
+                            placeholder="Consultation Fee"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="registration_number">Registration Number:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-id-card"></i>
+                          </span>
+                          <input
+                            id="registration_number"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]=" profileData.user.registration_number"
+                            name="registration_number"
+                            placeholder="Registration Number"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="affiliated_hospital">Affiliated Hospital:</label>
+                        <div class="input-group mb-4">
+                          <span class="input-group-text">
+                            <i class="feather icon-hospital"></i>
+                          </span>
+                          <input
+                            id="affiliated_hospital"
+                            class="form-control"
+                            type="text"
+                            [(ngModel)]="profileData.user.affiliated_hospital"
+                            name="affiliated_hospital"
+                            placeholder="Affiliated Hospital"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Work Hours -->
+                  <div class="row">
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="work_hours">Work Hours:</label>
+                        <textarea
+                          id="work_hours"
+                          class="form-control"
+                          [(ngModel)]="profileData.user.work_hours"
+                          name="work_hours"
+                          placeholder="Enter Work Hours"
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="appointment_slots">Appointment Slots:</label>
+                        <textarea
+                          id="appointment_slots"
+                          class="form-control"
+                          [(ngModel)]="profileData.user.appointment_slots"
+                          name="appointment_slots"
+                          placeholder="Enter Appointment Slots"
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mb-sm">
+                      <div class="form-group">
+                        <label for="languages_spoken">Languages Spoken:</label>
+                        <textarea
+                          id="languages_spoken"
+                          class="form-control"
+                          [(ngModel)]="profileData.user.languages_spoken"
+                          name="languages_spoken"
+                          placeholder="Languages Spoken"
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Profile Description -->
+                  <div class="row">
+                    <div class="col-md-12 mb-sm">
+                      <div class="form-group">
+                        <label for="profile_description">Profile Description:</label>
+                        <textarea
+                          id="profile_description"
+                          class="form-control"
+                          [(ngModel)]="profileData.user.profile_description"
+                          name="profile_description"
+                          placeholder="Profile Description"
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Social Media Links -->
+                  <div class="row">
+                    <div class="col-md-12 mb-sm">
+                      <div class="form-group">
+                        <label for="social_media_links">Social Media Links:</label>
+                        <textarea
+                          id="social_media_links"
+                          class="form-control"
+                          [(ngModel)]="profileData.user.social_media_links"
+                          name="social_media_links"
+                          placeholder="Social Media Links"
+                          rows="3"
+                        ></textarea>
+                      </div>
+                    </div>                    
+                  </div>
+                  <!-- Profile Picture URL -->
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="profile_picture">Profile Picture:</label>
+                      <div class="input-group mb-4">
+                        <input
+                          id="profile_picture"
+                          class="form-control"
+                          type="file"
+                          (change)="onFileChange($event)"
+                          accept="image/*"
+                        />
+                        <button
+                          type="button"
+                          class="btn btn-danger"
+                          (click)="clearFile()"
+                          [disabled]="!uploadedImagePath && !profile_picture_url"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Show the profile picture from the database if available -->
+                  <div *ngIf="profile_picture_url; else noImage" class="col-md-3">
+                    <img [src]="profile_picture_url" alt="Profile Picture" class="img-thumbnail" />
+                  </div>
+                  <!-- Show the preview image if a new file is selected -->
+                  <ng-template #noImage>
+                    <div *ngIf="uploadedImagePath" class="col-md-3">
+                      <img [src]="uploadedImagePath" alt="Profile Preview" class="img-thumbnail" />
+                    </div>
+                  </ng-template>
+                </div>
+                  <button class="btn btn-primary mt-4" type="submit">Save Changes</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

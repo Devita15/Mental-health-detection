@@ -1,0 +1,106 @@
+<div class="page-header">
+    <div class="materialTableHeader" style="margin-top: 10px">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+          
+          </li>
+          <li class="tbl-search-box"><div>
+            <select (change)="onBatchChange($event)">
+              <option value="">Select Batch</option>
+              <option *ngFor="let batch of batches" [value]="batch.batch_id">{{ batch.course_name }}</option>
+            </select>
+          </div></li>
+      </ul>
+    </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon></button
+            >
+          </li>
+  
+          <div
+            class="dropdown"
+            *ngIf="showColumnMenu"
+            [style.position]="'absolute'"
+            [style.top]="'40%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+  
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <!-- Hidden file input -->
+            <input type="file" id="fileInput" (change)="onFileChange($event)" style="display:none;">
+          
+            <!-- Button to trigger file input -->
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab bi bi-download" (click)="triggerFileInput()" title="Upload">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-upload">upload</mat-icon>
+            </button>
+          </li>
+          <li>
+            <button (click)="downloadSpreadsheet()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="page-header">
+    <div style="overflow-x: auto">
+      <table class="table" id="httptrace-table">
+        <thead>
+          <tr>
+            <th>Student Name</th>
+            <th *ngFor="let date of attendanceDates">{{ date }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of attendanceRecords">
+            <td>{{ record.student_name }}</td>
+            <td *ngFor="let date of attendanceDates">
+              <!-- Apply conditional classes based on attendance status -->
+              <span [ngClass]="{
+                'present': record.attendance[date] === 'present',
+                'absent': record.attendance[date] === 'absent',
+                'p':record.attendance[date] ==='p',
+                'a':record.attendance[date] ==='a',
+              }">{{ record.attendance[date] || 'N/A' }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  
+  
+  

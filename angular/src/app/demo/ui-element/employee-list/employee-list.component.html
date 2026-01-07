@@ -1,0 +1,221 @@
+<div class="page-header">
+    <div class="materialTableHeader">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+       
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterEmployees($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <!-- <ul class="tbl-export-btn">
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleView('table')" title="List View">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>view_list</mat-icon>
+          </button>
+        </li>
+        <li class="tbl-header-btn">
+          <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleView('grid')" title="Grid View">
+            <span class="mdc-fab__ripple"></span>
+            <mat-icon>view_module</mat-icon>
+          </button>
+        </li>  
+      </ul> -->
+      
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon>
+            </button>
+          </li>
+          <div
+            *ngIf="showColumnMenu"
+            class="dropdown"
+            [style.position]="'absolute'"
+            [style.top]="'50%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddEmployee()" title="ADD">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>add</mat-icon>
+            </button>
+          </li>
+          <!-- <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </li> -->
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div style="overflow-x: auto">
+    <!-- Employee Table -->
+    <table *ngIf="tableView === 'table'" class="table" id="employee-table">
+      <thead>
+        <tr>
+          <th *ngIf="isColumnVisible('id')" (click)="sort('id')" class="sortable-column">
+            Sr.No
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'id'" [class.bi-arrow-down]="!reverse && key === 'id'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('name')" (click)="sort('name')" class="sortable-column">
+            Name
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'name'" [class.bi-arrow-down]="!reverse && key === 'name'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('email')" (click)="sort('email')" class="sortable-column">
+            Email
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'email'" [class.bi-arrow-down]="!reverse && key === 'email'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('mobile_no')" (click)="sort('mobile_no')" class="sortable-column">
+            Phone
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'mobile_no'" [class.bi-arrow-down]="!reverse && key === 'mobile_no'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('joining_date')" (click)="sort('joining_date')" class="sortable-column">
+            Joining Date
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'joining_date'" [class.bi-arrow-down]="!reverse && key === 'joining_date'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('department')" class="sortable-column">
+            Department
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'department'" [class.bi-arrow-down]="!reverse && key === 'department'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('designation')" class="sortable-column">
+            Designation
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'designation'" [class.bi-arrow-down]="!reverse && key === 'designation'"></i>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of filteredEmployees">
+          <td *ngIf="isColumnVisible('id')">{{ employee.id }}</td>
+          <td *ngIf="isColumnVisible('name')">{{ employee.name }}</td>
+          <td *ngIf="isColumnVisible('email')">{{ employee.email }}</td>
+          <td *ngIf="isColumnVisible('mobile_no')">{{ employee.mobile_no }}</td>
+          <td *ngIf="isColumnVisible('joining_date')">{{ employee.joining_date | date }}</td>
+          <td *ngIf="isColumnVisible('department')">{{ employee.department }}</td>
+          <td *ngIf="isColumnVisible('designation')">{{ employee.designation }}</td>
+          <td>
+            <div class="dropdown">
+              <button class="custom-btn btn-8"> Action<span class="caret"></span> </button>
+              <div class="dropdown-content">
+                <button class="btn btn-sm" [routerLink]="['/viewemployee', employee.id]">
+                  <i class="fas fa-eye"> View</i>
+                </button>
+  
+                <button *ngIf="!isTeacher()" class="btn btn-sm" [routerLink]="['/employee/registration', employee.id]">
+                  <i class="fas fa-edit edit">  Edit</i>
+                </button>
+                <!-- <button class="btn btn-sm" (click)="deleteEmployee(employee)">
+                  <i class="fas fa-trash-alt delete"> Delete</i>
+                </button> -->
+                <button *ngIf="!isTeacher()" class="btn btn-sm" (click)="deleteEmployee(employee)">
+                  <i class="fas fa-trash-alt">  Delete</i>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <!-- <div class="view-container" *ngIf="tableView === 'grid'">
+    <!-- 
+    <div class="grid-container">
+      <div class="employee-card" *ngFor="let employee of filteredEmployees">
+        <div class="card">
+        
+           
+          <div class="card-body">
+            <div class="profile-pic">
+            
+              <img *ngIf="employee?.profile_picture" 
+                   [src]="employee.profile_picture" 
+                   alt="Profile Picture" 
+                   class="profile-img">
+            
+              <img *ngIf="!employee?.profile_picture" 
+                   src="assets/default-profile.png" 
+                   alt="Default Profile Picture" 
+                   class="profile-img">
+            </div>
+            <h5 class="card-title">{{ employee.name }}</h5>
+            <p class="card-text">Email: {{ employee.email }}</p>
+            <p class="card-text">Phone: {{ employee.mobile_no }}</p>
+            <p class="card-text">Joining Date: {{ employee.joining_date | date }}</p>
+            <p class="card-text">Department: {{ employee.department }}</p>
+            <p class="card-text">Designation: {{ employee.designation }}</p>
+           
+            <div class="dropdown card-footer">
+              <button class="custom-btn btn-8">Action <span class="caret"></span></button>
+              <div class="dropdown-content">
+                <button class="btn btn-sm" [routerLink]="['/component/viewemployee', employee.id]">
+                  <i class="fas fa-eye"> View</i>
+                </button>
+                <button class="btn btn-sm" [routerLink]="['/component/employee/registration', employee.id]">
+                  <i class="fas fa-edit edit"> Edit</i>
+                </button>
+                <button class="btn btn-sm" (click)="deleteEmployee(employee)">
+                  <i class="fas fa-trash-alt delete"> Delete</i>
+                </button>
+              </div>
+            </div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+  
+  
+  <!-- <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]" showFirstLastButtons (page)="onPageChange($event)"></mat-paginator> -->
+  

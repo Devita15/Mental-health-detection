@@ -1,0 +1,121 @@
+
+<div class="page-header">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12">
+        <form *ngIf="!successMessage" #signUpForm="ngForm" (ngSubmit)="onSubmit()">
+          <div class="d-flex align-items-center border-bottom pb-2 mb-3 panel-heading">
+            <header class="active panel-heading me-3" style="cursor: pointer;">
+              <h4 class="panel-title"><i class="far fa-edit"></i> Add Doctors</h4>
+            </header>
+          </div>
+          <!-- First Row: Name -->
+          <div class="row">
+            <div class="col-md-6 mb-sm">
+              <div class="form-group">
+                <label for="name">Name:</label>
+                <div class="input-group mb-4">
+                  <span class="input-group-text" id="basic-addon2">
+                    <i class="feather icon-user"></i>
+                  </span>
+                  <input 
+                    id="name" 
+                    class="form-control" 
+                    type="text" 
+                    [(ngModel)]="name" 
+                    name="name" 
+                    placeholder="Name" 
+                    required 
+                    #nameField="ngModel"
+                  >
+                </div>
+                <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched)" class="text-danger">
+                  <small *ngIf="nameField.errors?.['required']">Name is required</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-sm">
+              <div class="form-group">
+                <label for="mo_no">Mobile No</label>
+                <div class="input-group mb-4">
+                  <span class="input-group-text" id="basic-addon5">
+                    <i class="feather icon-phone"></i>
+                  </span>
+                  <input 
+                    id="mo_no" 
+                    class="form-control" 
+                    type="tel"
+                    [(ngModel)]="mo_no" 
+                    name="mo_no"
+                    placeholder="Mobile Number" 
+                    required 
+                    #moNoField="ngModel"
+                  >
+                </div>
+                <div *ngIf="moNoField.invalid && (moNoField.dirty || moNoField.touched)" class="text-danger">
+                  <small *ngIf="moNoField.errors?.['required']">Mobile number is required</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Second Row: Mobile No and Email -->
+          <div class="row">
+            <div class="col-md-6 mb-sm">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-group mb-4">
+                  <span class="input-group-text" id="basic-addon3">
+                    <i class="feather icon-mail"></i>
+                  </span>
+                  <input 
+                    id="email" 
+                    class="form-control" 
+                    type="email" 
+                    [(ngModel)]="email" 
+                    name="email" 
+                    placeholder="Email" 
+                    required 
+                    #emailField="ngModel"
+                  >
+                </div>
+                <div *ngIf="emailField.invalid && (emailField.dirty || emailField.touched)" class="text-danger">
+                  <small *ngIf="emailField.errors?.['required']">Email is required</small>
+                  <small *ngIf="emailField.errors?.['email']">Invalid email format</small>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-sm">
+              <div class="form-group">
+                <label for="password">Password:</label>
+                <div class="input-group mb-4">
+                  <span class="input-group-text" id="basic-addon2">
+                    <i class="feather icon-user"></i>
+                  </span>
+                  <input 
+                    id="password" 
+                    class="form-control" 
+                    type="text" 
+                    [(ngModel)]="password" 
+                    name="password" 
+                    placeholder="password" 
+                    required 
+                    #nameField="ngModel"
+                  >
+                </div>
+                <div *ngIf="nameField.invalid && (nameField.dirty || nameField.touched)" class="text-danger">
+                  <small *ngIf="nameField.errors?.['required']">password is required</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Submit Button -->
+          <button type="submit"data-loading-text="<i class='fas fa-spinner fa-spin'></i> Processing" class="btn btn btn-default btn-block">
+            <i class="fas fa-plus-circle"></i> Create Doctore
+          </button>
+        </form>
+        <!-- Success Message -->
+        <div *ngIf="successMessage" class="alert alert-success mt-3">{{ successMessage }}</div>
+      </div>
+    </div>
+  </div>
+</div>

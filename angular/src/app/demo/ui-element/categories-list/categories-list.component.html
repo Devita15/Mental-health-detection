@@ -1,0 +1,147 @@
+<div class="page-header">
+    <div class="materialTableHeader">
+      <div class="left">
+        <ul class="header-buttons-left ms-0">
+          <li class="tbl-title">
+          </li>
+          <li class="tbl-search-box">
+            <label for="search-input">
+              <i class="material-icons search-icon">search</i>
+            </label>
+            <input
+              type="text"
+              class="browser-default search-field"
+              placeholder="Search"
+              aria-label="Search box"
+              (input)="filterStudents($event)"
+            />
+          </li>
+        </ul>
+      </div>
+      <div class="right">
+        <ul class="tbl-export-btn">
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="toggleColumnMenu()" title="Manage Columns">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>view_column</mat-icon>
+            </button>
+          </li>
+          <div
+            *ngIf="showColumnMenu"
+            class="dropdown"
+            [style.position]="'absolute'"
+            [style.top]="'50%'"
+            [style.left]="'10%'"
+            [style.zIndex]="1"
+          >
+            <ul class="dropdown">
+              <li *ngFor="let column of columns">
+                <input type="checkbox" [checked]="column.visible" (change)="toggleColumn(column.key)" />
+                {{ column.name }}
+              </li>
+            </ul>
+          </div>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="CopyTable()" title="Copy">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-clipboard">clipboard</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="PrintPDF()" title="Print">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-print">print</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="DownLoadPDF()" title="PDF">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon class="bi bi-download">download</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" (click)="AddInquiry()" title="ADD">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>add</mat-icon>
+            </button>
+          </li>
+          <li class="tbl-header-btn">
+            <button class="mdc-fab mdc-fab--mini mat-mdc-mini-fab" title="REFRESH">
+              <span class="mdc-fab__ripple"></span>
+              <mat-icon>refresh</mat-icon>
+            </button>
+          </li>
+          <li>
+            <button (click)="exportTableToExcel()" class="export-button" style="background-color: #dae1f3" title="XLSX">
+              <img
+                src="https://www.einfosoft.com/templates/admin/smartangular/source/light/assets/images/icons/xlsx.png"
+                alt="Export to XLSX"
+              />
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+    <div class="page-header">
+      <div style="overflow-x: auto">
+    <table class="table" id="httptrace-table">
+      <thead>
+        <tr>
+          <!-- <th *ngIf="columns.find(col => col.key === 'id')?.visible" (click)="sort('id')">Sr. No</th> -->
+    
+          <th *ngIf="isColumnVisible('name')"(click)="sort('name')">Category Name
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'name'"
+                         [class.bi-arrow-down]="!reverse && key === 'name'"></i>
+          </th>
+          <th *ngIf="isColumnVisible('description')" (click)="sort('description')">Description
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'description'"
+                         [class.bi-arrow-down]="!reverse && key === 'description'"></i>
+          </th>    
+          <th *ngIf="isColumnVisible('status')" (click)="sort('status')">Status
+            <i class="bi" [class.bi-arrow-up]="reverse && key === 'status'"
+                         [class.bi-arrow-down]="!reverse && key === 'status'"></i>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of filteredCategories">
+          <td  *ngIf="isColumnVisible('name')">{{ student.name }}</td>
+          <td  *ngIf="isColumnVisible('description')" >{{ student.description }}</td>
+         <!-- Your component's template -->
+  <!-- <td *ngIf="isColumnVisible('status')">
+      <span class="badge" [ngClass]="getStatusBadgeClass(student.status)">
+          {{ student.status }}
+      </span>
+  </td> -->
+  <td *ngIf="isColumnVisible('status')" (click)="toggleCategoryStatus(student)">
+      <span class="badge" [ngClass]="getStatusBadgeClass(student.status)">
+        {{ student.status }}
+      </span>
+    </td>
+    
+          <td>
+            <div class="dropdown">
+              <button class="custom-btn btn-8">Action<span class="caret"></span></button>
+              
+              <div class="dropdown-content">
+                             <button class="btn btn-sm" [routerLink]="['/newCategory', student.id]">
+                  <i class="fas fa-edit">  Edit</i>
+                </button>
+                <button class="btn btn-sm " (click)="deleteCategories(student)">
+                  <i class="fas fa-trash-alt">  Delete</i>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25, 50]" 
+      [pageSize]="10" 
+      showFirstLastButtons 
+    ></mat-paginator>
+  </div>

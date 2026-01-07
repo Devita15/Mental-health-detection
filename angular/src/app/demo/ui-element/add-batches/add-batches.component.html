@@ -1,0 +1,74 @@
+<div class="page-header">
+    <div class="title">
+      Add/Update Batches
+      <button class="close" (click)="close()"></button>
+    </div>
+  
+    <form [formGroup]="batchForm" (ngSubmit)="save()">
+      <h2>Batch Information</h2>
+      <div class="user-details">
+        
+        <div class="input-box">
+          <span class="details">Batch Code *</span>
+          <input type="text" formControlName="batch_code" required />
+          <div *ngIf="batchForm.get('batch_code')?.invalid && batchForm.get('batch_code')?.touched">
+            <span class="error">Batch Code is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Course Name *</span>
+          <input type="text" formControlName="course_name" required />
+          <div *ngIf="batchForm.get('course_name')?.invalid && batchForm.get('course_name')?.touched">
+            <span class="error">Course Name is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Start Date *</span>
+          <input type="date" formControlName="start_date" required />
+          <div *ngIf="batchForm.get('start_date')?.invalid && batchForm.get('start_date')?.touched">
+            <span class="error">Start Date is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Time Slot From *</span>
+          <input type="time" formControlName="time_slot_from" required />
+          <div *ngIf="batchForm.get('time_slot_from')?.invalid && batchForm.get('time_slot_from')?.touched">
+            <span class="error">Time Slot From is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Time Slot To *</span>
+          <input type="time" formControlName="time_slot_to" required />
+          <div *ngIf="batchForm.get('time_slot_to')?.invalid && batchForm.get('time_slot_to')?.touched">
+            <span class="error">Time Slot To is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Branch *</span>
+          <input type="text" formControlName="branch" required />
+          <div *ngIf="batchForm.get('branch')?.invalid && batchForm.get('branch')?.touched">
+            <span class="error">Branch is required.</span>
+          </div>
+        </div>
+  
+        <div class="input-box">
+          <span class="details">Teacher Name *</span>
+          <input type="text" formControlName="teacher_name" required />
+          <div *ngIf="batchForm.get('teacher_name')?.invalid && batchForm.get('teacher_name')?.touched">
+            <span class="error">Teacher Name is required.</span>
+          </div>
+        </div>
+      </div>
+  
+      <div class="button-row">
+        <button type="submit" class="simple-button primary-button">Save</button>
+        <button type="button" class="simple-button secondary-button" (click)="close()">Cancel</button>
+      </div>
+    </form>
+  </div>
+  
